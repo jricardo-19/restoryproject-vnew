@@ -11,11 +11,11 @@ Sebelumnya, seluruh tampilan, data aset, dan logika lightbox berada dalam satu f
 1. **Data (`src/data/`)**: Menyimpan konfigurasi teks, link, serta referensi aset gambar untuk tiap section secara terpisah.
 2. **Types (`src/types/`)**: Mendefinisikan kontrak tipe TypeScript (`ProjectItem`, `PartnerItem`, `NavLinkItem`, `LightboxState`, `GalleryItem`).
 3. **Hooks (`src/hooks/`)**: Mengenkapsulasi state UI yang bersifat reusable (saat ini `useLightbox`).
-4. **Components (`src/components/`)**:
-   - `common/` — komponen UI kecil yang dipakai lintas section (`LazyImage`, `PhotoGrid`, `SectionHead`, `TornEdge`).
-   - `layout/` — struktur global halaman (`Header`, `Footer`).
-   - `sections/` — blok konten landing page yang berdiri sendiri.
-   - `modal/` — dialog interaktif (`Lightbox`).
+4. **Components & Pages (`src/components/` & `src/pages/`)**:
+   - `components/common/` — komponen UI kecil yang dipakai lintas section (`LazyImage`, `PhotoGrid`, `SectionHead`, `TornEdge`).
+   - `components/layout/` — struktur global halaman (`Header`, `Footer`).
+   - `components/modal/` — dialog interaktif (`Lightbox`).
+   - `pages/` — blok konten section landing page yang berdiri sendiri (`HeroSection`, `AboutSection`, `TrustedSection`, `ProjectsSection`, `WisudaSection`, `GallerySection`, `KolaborasiSection`, `ContactSection`).
 5. **Styles (`src/styles/`)**: Pemisahan stylesheet berdasarkan lingkup (`base`, `layout`, `sections`, `modal`, `responsive`) yang digabung di `src/styles/index.css`.
 
 ---
@@ -77,9 +77,9 @@ Sebagian foto mentah di `src/asset/` saat ini berukuran **1 MB – 3.6 MB** per 
 
 1. Tambahkan gambar yang diperlukan ke folder yang sesuai di `src/asset/`.
 2. Buat file data baru di `src/data/<nama-section>.ts`.
-3. Buat komponen section di `src/components/sections/<NamaSection>.tsx` dengan `export default` dan `export function`.
+3. Buat komponen section di `src/pages/<NamaSection>.tsx` dengan `export default` dan `export function`.
 4. Tambahkan styling section di `src/styles/sections.css` (dan aturan responsifnya di `src/styles/responsive.css`).
-5. Daftarkan dengan `lazy(() => import("./components/sections/<NamaSection>"))` di `src/App.tsx` di dalam `<Suspense fallback={<SectionFallback />}>`.
+5. Daftarkan dengan `lazy(() => import("./pages/<NamaSection>"))` di `src/App.tsx` di dalam `<Suspense fallback={<SectionFallback />}>`.
 6. Jika perlu link navigasi di navbar, tambahkan entri baru pada `NAV_LINKS` di `src/data/navigation.ts`.
 
 ---

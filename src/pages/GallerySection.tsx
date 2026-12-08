@@ -1,6 +1,6 @@
-import { AFTERMOVIE_GALLERY } from "../../data/gallery";
-import { PhotoGrid } from "../common/PhotoGrid";
-import { SectionHead } from "../common/SectionHead";
+import { AFTERMOVIE_GALLERY } from "../data/gallery";
+import { PhotoGrid } from "../components/common/PhotoGrid";
+import { SectionHead } from "../components/common/SectionHead";
 
 interface GallerySectionProps {
   onOpenGallery: (images: string[], index?: number) => void;

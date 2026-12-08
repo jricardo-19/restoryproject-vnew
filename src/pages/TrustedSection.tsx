@@ -1,5 +1,5 @@
-import { TRUSTED_PARTNERS } from "../../data/partners";
-import { LazyImage } from "../common/LazyImage";
+import { TRUSTED_PARTNERS } from "../data/partners";
+import { LazyImage } from "../components/common/LazyImage";
 
 /** Marquee logo sekolah, instansi, dan partner yang pernah bekerja sama. */
 export function TrustedSection() {

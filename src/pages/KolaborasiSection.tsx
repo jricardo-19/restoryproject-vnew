@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { INSTAGRAM_URL } from "../../data/navigation";
-import { KOLABORASI_DATA } from "../../data/kolaborasi";
-import { LazyImage } from "../common/LazyImage";
+import { INSTAGRAM_URL } from "../data/navigation";
+import { KOLABORASI_DATA } from "../data/kolaborasi";
+import { LazyImage } from "../components/common/LazyImage";
 
 /** Section ajakan kolaborasi untuk sekolah, komunitas, dan brand. */
 export function KolaborasiSection() {

@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS_DATA } from "../../data/projects";
-import type { ProjectItem } from "../../types";
-import { LazyImage } from "../common/LazyImage";
-import { SectionHead } from "../common/SectionHead";
+import { PROJECTS_DATA } from "../data/projects";
+import type { ProjectItem } from "../types";
+import { LazyImage } from "../components/common/LazyImage";
+import { SectionHead } from "../components/common/SectionHead";
 
 interface ProjectsSectionProps {
   onOpenGallery: (images: string[], index?: number) => void;

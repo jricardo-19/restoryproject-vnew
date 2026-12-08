@@ -1,6 +1,6 @@
-import { WISUDA_GALLERY } from "../../data/wisuda";
-import { PhotoGrid } from "../common/PhotoGrid";
-import { SectionHead } from "../common/SectionHead";
+import { WISUDA_GALLERY } from "../data/wisuda";
+import { PhotoGrid } from "../components/common/PhotoGrid";
+import { SectionHead } from "../components/common/SectionHead";
 
 interface WisudaSectionProps {
   onOpenGallery: (images: string[], index?: number) => void;

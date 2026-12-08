@@ -70,15 +70,15 @@ restoryproject_v3/
 │   │   │   └── Header.tsx       # Navbar & menu mobile drawer
 │   │   ├── modal/
 │   │   │   └── Lightbox.tsx     # Modal preview foto full-screen + navigasi keyboard
-│   │   └── sections/            # Section landing page (masing-masing terpisah)
-│   │       ├── HeroSection.tsx
-│   │       ├── AboutSection.tsx
-│   │       ├── TrustedSection.tsx
-│   │       ├── ProjectsSection.tsx
-│   │       ├── WisudaSection.tsx
-│   │       ├── GallerySection.tsx
-│   │       ├── KolaborasiSection.tsx
-│   │       └── ContactSection.tsx
+│   ├── pages/                   # Section / halaman konten landing page (terpisah per file)
+│   │   ├── HeroSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── TrustedSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── WisudaSection.tsx
+│   │   ├── GallerySection.tsx
+│   │   ├── KolaborasiSection.tsx
+│   │   └── ContactSection.tsx
 │   ├── data/                    # Data konten & import aset per section
 │   │   ├── about.ts
 │   │   ├── contact.ts

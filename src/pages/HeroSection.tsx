@@ -1,5 +1,5 @@
 import { ArrowDown } from "lucide-react";
-import { HERO_DATA } from "../../data/hero";
+import { HERO_DATA } from "../data/hero";
 
 /** Hero section (above-the-fold): dimuat langsung agar LCP cepat. */
 export function HeroSection() {

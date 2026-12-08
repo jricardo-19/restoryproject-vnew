@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { ABOUT_DATA } from "../../data/about";
-import { LazyImage } from "../common/LazyImage";
-import { TornEdge } from "../common/TornEdge";
+import { ABOUT_DATA } from "../data/about";
+import { LazyImage } from "../components/common/LazyImage";
+import { TornEdge } from "../components/common/TornEdge";
 
 /** Section profil singkat & kolase polaroid Restory Project. */
 export function AboutSection() {

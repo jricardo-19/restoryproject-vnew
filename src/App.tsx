@@ -1,16 +1,16 @@
 import { lazy, Suspense } from "react";
 import { Header } from "./components/layout/Header";
-import { HeroSection } from "./components/sections/HeroSection";
+import { HeroSection } from "./pages/HeroSection";
 import { useLightbox } from "./hooks/useLightbox";
 
 // Below-the-fold sections di-load secara lazy (code-splitting per section)
-const AboutSection = lazy(() => import("./components/sections/AboutSection"));
-const TrustedSection = lazy(() => import("./components/sections/TrustedSection"));
-const ProjectsSection = lazy(() => import("./components/sections/ProjectsSection"));
-const WisudaSection = lazy(() => import("./components/sections/WisudaSection"));
-const GallerySection = lazy(() => import("./components/sections/GallerySection"));
-const KolaborasiSection = lazy(() => import("./components/sections/KolaborasiSection"));
-const ContactSection = lazy(() => import("./components/sections/ContactSection"));
+const AboutSection = lazy(() => import("./pages/AboutSection"));
+const TrustedSection = lazy(() => import("./pages/TrustedSection"));
+const ProjectsSection = lazy(() => import("./pages/ProjectsSection"));
+const WisudaSection = lazy(() => import("./pages/WisudaSection"));
+const GallerySection = lazy(() => import("./pages/GallerySection"));
+const KolaborasiSection = lazy(() => import("./pages/KolaborasiSection"));
+const ContactSection = lazy(() => import("./pages/ContactSection"));
 const Footer = lazy(() => import("./components/layout/Footer"));
 const Lightbox = lazy(() => import("./components/modal/Lightbox"));
 

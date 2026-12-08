@@ -1,8 +1,8 @@
 import { Instagram } from "lucide-react";
-import { INSTAGRAM_URL } from "../../data/navigation";
-import { CONTACT_DATA } from "../../data/contact";
-import { LazyImage } from "../common/LazyImage";
-import { TornEdge } from "../common/TornEdge";
+import { INSTAGRAM_URL } from "../data/navigation";
+import { CONTACT_DATA } from "../data/contact";
+import { LazyImage } from "../components/common/LazyImage";
+import { TornEdge } from "../components/common/TornEdge";
 
 /** Section ajakan terhubung melalui Instagram resmi Restory Project. */
 export function ContactSection() {
