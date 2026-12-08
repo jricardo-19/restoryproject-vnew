@@ -1,0 +1,33 @@
+/* ── LIGHTBOX ───────────────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: #080807f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+.lb-image {
+  width: min(78vw, 900px);
+  height: min(78vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lb-close, .lb-prev, .lb-next {
+  position: absolute;
+  border: 1px solid #777;
+  background: #171715;
+  color: white;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.lb-close { top: 25px; right: 25px; }
+.lb-prev  { left: 4vw; }
+.lb-next  { right: 4vw; }
+.lb-count { position: absolute; bottom: 20px; font-size: 10px; letter-spacing: 2px; color: #bbb; }

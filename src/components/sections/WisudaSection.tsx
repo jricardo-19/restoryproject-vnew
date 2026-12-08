@@ -1,0 +1,31 @@
+import { WISUDA_GALLERY } from "../../data/wisuda";
+import { PhotoGrid } from "../common/PhotoGrid";
+import { SectionHead } from "../common/SectionHead";
+
+interface WisudaSectionProps {
+  onOpenGallery: (images: string[], index?: number) => void;
+}
+
+/** Section dokumentasi momen wisuda. */
+export function WisudaSection({ onOpenGallery }: WisudaSectionProps) {
+  return (
+    <section className="wisuda-section" id="wisuda">
+      <SectionHead
+        eyebrow="DOKUMENTASI WISUDA"
+        titleLine1="Momen Kebangaan"
+        titleLine2="yang Terabadikan."
+        ctaLabel="Lihat Semua"
+      />
+      <PhotoGrid
+        images={WISUDA_GALLERY}
+        gridClassName="wisuda-grid"
+        cardClassName="wisuda-card"
+        shadeClassName="wisuda-shade"
+        altPrefix="Wisuda"
+        onSelect={onOpenGallery}
+      />
+    </section>
+  );
+}
+
+export default WisudaSection;
