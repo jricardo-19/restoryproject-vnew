@@ -5,13 +5,13 @@
   background:rgba(18,18,18,.96); box-shadow:var(--shadow-medium); backdrop-filter:blur(16px);
 }
 .logo { display:flex; align-items:center; gap:10px; width:max-content; color:var(--text); }
-.logo-symbol { color:var(--green); font-size:27px; line-height:.9; font-weight:700; letter-spacing:-4px; padding-right:4px; }
-.logo-symbol span { color:var(--green); }
+.logo-symbol { color:var(--text); font-size:24px; line-height:.9; font-weight:700; letter-spacing:-4px; padding-right:4px; }
+.logo-symbol span { color:var(--text); }
 .logo-type { font-size:10px; line-height:1.15; font-weight:700; letter-spacing:1.2px; }
 .nav { display:flex; justify-content:center; align-items:center; gap:4px; }
 .nav a { display:flex; align-items:center; min-height:38px; padding:0 13px; border-radius:9999px; color:var(--silver); font-size:13px; font-weight:400; transition:background .18s,color .18s; }
 .nav a:hover { color:var(--text); }
-.nav a.active { background:var(--mid); color:var(--text); font-weight:700; }
+.nav a.active { background:var(--mid); color:var(--green); font-weight:700; }
 .follow-top { justify-self:end; min-height:38px; padding:8px 16px; background:var(--green); color:#000; }
 .follow-top:hover { background:#3be477; transform:scale(1.03); }
 .follow-top svg { width:15px; height:15px; }
@@ -26,7 +26,7 @@
   background:rgba(24,24,24,.97); box-shadow:var(--shadow-heavy); backdrop-filter:blur(16px);
 }
 .now-playing-copy { display:flex; align-items:center; gap:12px; min-width:0; }
-.now-playing-mark { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:6px; background:var(--mid); color:var(--green); font-size:20px; font-weight:700; }
+.now-playing-mark { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:6px; background:var(--mid); color:var(--text); font-size:20px; font-weight:700; }
 .now-playing-copy strong { display:block; font-size:13px; font-weight:700; }
 .now-playing-copy p { margin:3px 0 0; color:var(--silver); font-size:11px; }
 .now-playing-link { display:flex; align-items:center; justify-content:center; flex:none; width:46px; height:46px; border-radius:50%; background:var(--green); color:#000; transition:transform .18s,background .18s; }
