@@ -43,3 +43,21 @@
 .footer-motto { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; color:var(--silver); font-size:11px; }
 .footer-motto i { color:#171717; font-style:normal; }
 .footer-inner small { justify-self:end; color:var(--silver); font-size:10px; text-align:right; }
+
+
+/* Small interface motions */
+.header { animation:headerDrop .55s cubic-bezier(.2,.75,.25,1) both; }
+.logo-symbol { transition:transform .28s cubic-bezier(.2,.75,.25,1); }
+.logo:hover .logo-symbol { transform:rotate(-8deg) scale(1.08); }
+.nav a { position:relative; }
+.nav a::after {
+  content:""; position:absolute; left:14px; right:14px; bottom:5px; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:left;
+  transition:transform .22s ease;
+}
+.nav a:hover::after { transform:scaleX(1); }
+.now-playing { animation:playerRise .65s .35s cubic-bezier(.2,.75,.25,1) both; }
+.now-playing-mark { transition:transform .28s ease,background .28s ease; }
+.now-playing:hover .now-playing-mark { transform:rotate(-5deg) scale(1.06); }
+@keyframes headerDrop { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes playerRise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
