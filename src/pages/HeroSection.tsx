@@ -81,10 +81,10 @@ export function HeroSection() {
       {/* Bagian 1: Beranda (#home) */}
       <div className="unified-home" id="home">
         <div className="unified-home-inner">
-          <span className="hero-pill reveal-item">
-            <span className="hero-pill-dot" aria-hidden="true" />
-            RESTORY PROJECT · BANDUNG — CIMAHI
-          </span>
+          
+            
+          <p>RESTORY PROJECT · BANDUNG — CIMAHI</p>  
+          
           <h1 className="reveal-item">Setiap cerita layak diputar ulang.</h1>
           <p className="hero-tagline reveal-item">
             Restory Project mengemas cerita dan kenangan menjadi karya yang bisa kamu nikmati lagi.{" "}
@@ -105,12 +105,7 @@ export function HeroSection() {
               Kenali Restory Project
             </a>
             <div className="hero-slide-dots" aria-hidden="true">
-              {slides.map((src, index) => (
-                <span
-                  key={src}
-                  className={`hero-slide-dot ${index === activeSlide ? "is-active" : ""}`}
-                />
-              ))}
+              
             </div>
           </div>
         </div>

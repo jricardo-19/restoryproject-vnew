@@ -7,8 +7,8 @@ export const HERO_DATA = {
   taglineLine2: "deserves to be retold.",
   archiveCaption: "RESTORY PROJECT",
   archiveSub: "DOCUMENTING MEMORIES",
-  locationNote: "BANDUNG — CIMAHI",
-  estYear: "EST. MMXXV",
+  locationNote: "BANDUNG - CIMAHI",
+  estYear: "EST. 2023",
   images: {
     main: { src: heroMain, alt: "Restory Project dokumentasi sekolah" },
   },

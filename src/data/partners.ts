@@ -1,4 +1,3 @@
-import logoAsbhoel from "../asset/trust-img/Asbhoel.png";
 import logoBca from "../asset/trust-img/Bank BCA.png";
 import logoBtn from "../asset/trust-img/Bank BTN.png";
 import logoBawaslu from "../asset/trust-img/Bawaslu.png";
@@ -24,5 +23,5 @@ export const TRUSTED_PARTNERS: PartnerItem[] = [
   { src: logoBhakti, name: "Bhakti Kencana" },
   { src: logoKemenperin, name: "Kemenperin" },
   { src: logoGdg, name: "GDG" },
-  { src: logoAsbhoel, name: "Asbhoel" },
+ 
 ];
