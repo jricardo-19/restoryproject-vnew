@@ -27,7 +27,7 @@ export function ProjectsSection({ onOpenGallery }: ProjectsSectionProps) {
   };
 
   return (
-    <section className="projects" id="projects" aria-labelledby="projects-heading">
+    <section className="projects" id="projects">
       <SectionHead
         eyebrow="SELECTED PROJECTS"
         titleLine1="Our Journey"
