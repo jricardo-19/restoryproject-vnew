@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
+import { Play } from "lucide-react";
 import { Header } from "./components/layout/Header";
 import { HeroSection } from "./pages/HeroSection";
 import { useLightbox } from "./hooks/useLightbox";
 
-// Below-the-fold sections di-load secara lazy (code-splitting per section)
+// Section di bawah lipatan tetap dipecah menjadi chunk terpisah.
 const AboutSection = lazy(() => import("./pages/AboutSection"));
 const TrustedSection = lazy(() => import("./pages/TrustedSection"));
 const ProjectsSection = lazy(() => import("./pages/ProjectsSection"));
@@ -19,58 +20,39 @@ function SectionFallback() {
 }
 
 export default function App() {
-  const { lightbox, openLightbox, closeLightbox, nextImage, prevImage } =
-    useLightbox();
+  const { lightbox, openLightbox, closeLightbox, nextImage, prevImage } = useLightbox();
 
   return (
     <>
       <Header />
-
       <main>
         <HeroSection />
-
-        <Suspense fallback={<SectionFallback />}>
-          <AboutSection />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <TrustedSection />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <ProjectsSection onOpenGallery={openLightbox} />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <WisudaSection onOpenGallery={openLightbox} />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <GallerySection onOpenGallery={openLightbox} />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <KolaborasiSection />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <ContactSection />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <Footer />
-        </Suspense>
+        <Suspense fallback={<SectionFallback />}><AboutSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><TrustedSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><ProjectsSection onOpenGallery={openLightbox} /></Suspense>
+        <Suspense fallback={<SectionFallback />}><WisudaSection onOpenGallery={openLightbox} /></Suspense>
+        <Suspense fallback={<SectionFallback />}><GallerySection onOpenGallery={openLightbox} /></Suspense>
+        <Suspense fallback={<SectionFallback />}><KolaborasiSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><ContactSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><Footer /></Suspense>
       </main>
+
+      <aside className="now-playing" aria-label="Dengarkan Restory Project">
+        <div className="now-playing-copy">
+          <span className="now-playing-mark" aria-hidden="true">R.</span>
+          <div>
+            <strong>Restory Project</strong>
+            <p>Temani ceritamu dengan musik di Spotify</p>
+          </div>
+        </div>
+        <a className="now-playing-link" href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Buka Spotify">
+          <Play aria-hidden="true" fill="currentColor" />
+        </a>
+      </aside>
 
       {lightbox !== null && (
         <Suspense fallback={null}>
-          <Lightbox
-            images={lightbox.images}
-            activeIndex={lightbox.index}
-            onClose={closeLightbox}
-            onPrev={prevImage}
-            onNext={nextImage}
-          />
+          <Lightbox images={lightbox.images} activeIndex={lightbox.index} onClose={closeLightbox} onPrev={prevImage} onNext={nextImage} />
         </Suspense>
       )}
     </>
