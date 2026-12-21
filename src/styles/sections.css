@@ -1,9 +1,9 @@
 /* Shared section rhythm */
 main { width:100%; max-width:1440px; margin:0 auto; padding:16px var(--gutter) 0; display:grid; gap:12px; }
-main > section { min-width:0; border-radius:8px; overflow:hidden; background:var(--surface); }
+main > section { min-width:0; border-radius:8px; overflow:hidden; background:#ffffff; }
 .hero {
   position:relative; isolation:isolate; min-height:390px; padding:clamp(28px,5vw,64px);
-  display:flex; align-items:center; background:var(--mid);
+  display:flex; align-items:center; background:#f1f1f1;
 }
 .hero-photo { position:absolute; z-index:-2; inset:0; overflow:hidden; }
 .hero-main-image,.hero-main-image img { width:100%; height:100%; }
@@ -25,21 +25,21 @@ main > section { min-width:0; border-radius:8px; overflow:hidden; background:var
 .about-collage { position:relative; min-height:260px; overflow:hidden; background:var(--mid); }
 .about-background,.about-background img { position:absolute; inset:0; width:100%; height:100%; }
 .about-background img { object-fit:cover; opacity:.82; }
-.about-collage::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#12121222,#12121288); }
+.about-collage::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#ffffff22,#ffffff88); }
 .polaroid,.about-tear,.about-scratch,.brush-mark { display:none; }
 .about-copy { align-self:center; max-width:620px; padding:30px clamp(22px,5vw,60px); }
 .about-copy h2,.connect-copy h2 { margin:0 0 12px; color:var(--text); font-size:24px; line-height:1.15; letter-spacing:-.35px; }
 .about-copy p { max-width:52ch; margin:0 0 18px; color:var(--silver); font-size:14px; line-height:1.45; }
 
 /* Trusted by */
-.trusted { padding:22px 0; background:var(--base); }
+.trusted { padding:22px 0; background:#f7f7f7; }
 .trusted-inner { width:100%; }
 .trusted-eyebrow { margin:0 0 14px; text-align:center; }
 .trust-track-wrap { overflow:hidden; }
 .trust-track { display:flex; align-items:center; gap:34px; width:max-content; animation:trustScroll 32s linear infinite; }
 @keyframes trustScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 .trust-logo { display:flex; align-items:center; justify-content:center; flex:none; min-width:88px; height:42px; }
-.trust-logo img { max-width:100px; max-height:34px; width:auto; object-fit:contain; filter:grayscale(1) brightness(0) invert(1); opacity:.66; transition:opacity .2s; }
+.trust-logo img { max-width:100px; max-height:34px; width:auto; object-fit:contain; filter:grayscale(1); opacity:.55; transition:opacity .2s; }
 .trust-logo img:hover { opacity:1; }
 
 /* Projects */
@@ -53,7 +53,7 @@ main > section { min-width:0; border-radius:8px; overflow:hidden; background:var
 .project-info { display:flex; flex-direction:column; gap:4px; padding-right:28px; }
 .project-tag { color:#e5e5e5; font-size:10px; letter-spacing:.7px; }
 .project-title { color:#fff; font-size:13px; line-height:1.25; font-weight:700; }
-.project-arrow { position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--green); color:#000; }
+.project-arrow { position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#171717; color:#fff; }
 .project-arrow svg { width:15px; height:15px; }
 .project-loading { right:8px; bottom:8px; }
 
