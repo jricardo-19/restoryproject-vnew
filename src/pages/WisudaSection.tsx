@@ -12,7 +12,7 @@ export function WisudaSection({ onOpenGallery }: WisudaSectionProps) {
     <section className="wisuda-section" id="wisuda">
       <SectionHead
         eyebrow="DOKUMENTASI WISUDA"
-        titleLine1="Momen Kebangaan"
+        titleLine1="Momen Kebanggaan"
         titleLine2="yang Terabadikan."
         ctaLabel="Lihat Semua"
       />
