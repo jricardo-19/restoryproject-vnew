@@ -1,30 +1,30 @@
-/* RESTORY — Spotify-inspired design tokens */
+/* RESTORY — clean light design tokens */
 :root {
   font-family: "SpotifyMixUI", "CircularSp-Arab", "CircularSp-Hebr", "CircularSp-Cyrl", "CircularSp-Grek", "CircularSp-Deva", "Helvetica Neue", Arial, sans-serif;
-  color: #fff;
-  background: #121212;
+  color: #171717;
+  background: #f7f7f7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --base: #121212;
-  --surface: #181818;
-  --mid: #1f1f1f;
-  --card: #252525;
-  --card-alt: #272727;
-  --green: #1ed760;
-  --green-border: #1db954;
-  --text: #fff;
-  --silver: #b3b3b3;
-  --near-white: #cbcbcb;
-  --border: #4d4d4d;
-  --light-border: #7c7c7c;
+  --base: #f7f7f7;
+  --surface: #ffffff;
+  --mid: #f1f1f1;
+  --card: #e8e8e8;
+  --card-alt: #eeeeee;
+  --accent: #171717;
+  --accent-border: #333333;
+  --text: #171717;
+  --silver: #666666;
+  --near-white: #eeeeee;
+  --border: #dddddd;
+  --light-border: #bdbdbd;
   --negative: #f3727f;
   --warning: #ffa42b;
   --announcement: #539df5;
-  --shadow-medium: rgba(0,0,0,.3) 0 8px 8px;
-  --shadow-heavy: rgba(0,0,0,.5) 0 8px 24px;
-  --inset: rgb(18,18,18) 0 1px 0, rgb(124,124,124) 0 0 0 1px inset;
+  --shadow-medium: rgba(0,0,0,.08) 0 4px 14px;
+  --shadow-heavy: rgba(0,0,0,.12) 0 8px 24px;
+  --inset: #d8d8d8 0 0 0 1px inset;
   --gutter: clamp(16px, 4vw, 48px);
-  color-scheme: dark;
+  color-scheme: light;
 }
 *,*::before,*::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; background: var(--base); }
@@ -33,8 +33,8 @@ a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button:disabled { cursor: wait; }
 img { display: block; max-width: 100%; }
-::selection { color: #000; background: var(--green); }
-:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+::selection { color: #fff; background: #555; }
+:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
 h1,h2,h3,p { margin-top: 0; }
 h1,h2 { font-family: "SpotifyMixUITitle", "SpotifyMixUI", "CircularSp-Arab", "CircularSp-Hebr", "CircularSp-Cyrl", "CircularSp-Grek", "CircularSp-Deva", "Helvetica Neue", Arial, sans-serif; font-weight: 700; line-height: 1.15; }
 p { color: var(--silver); }
@@ -55,8 +55,8 @@ p { color: var(--silver); }
 .view-all:hover,.outline-button:hover { background:var(--card); color:var(--text); transform:scale(1.03); }
 .view-all svg,.outline-button svg { width:14px; height:14px; }
 .outline-button { background:transparent; color:var(--text); box-shadow:var(--inset); }
-.primary-button { background:var(--green); color:#000; }
-.primary-button:hover { background:#3be477; transform:scale(1.03); }
+.primary-button { background:#171717; color:#fff; }
+.primary-button:hover { background:#383838; transform:scale(1.03); }
 .dark-button { background:var(--mid); color:var(--text); }
 .dark-button:hover { background:var(--card); }
 .project-card,.wisuda-card,.gallery-card { appearance:none; -webkit-appearance:none; border:0; padding:0; color:inherit; font:inherit; text-align:left; }
