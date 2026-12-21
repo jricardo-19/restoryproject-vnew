@@ -12,7 +12,7 @@ main > section { min-width:0; border-radius:8px; overflow:hidden; background:var
 .hero-photo-shade { position:absolute; inset:0; background:linear-gradient(0deg,#12121277,transparent 55%); }
 .hero-left { position:relative; z-index:2; width:min(100%,560px); padding:0; }
 .hero-left-shape,.hero-paper-grain,.hero-left-tear,.hero-right-archive,.hero-extra-strip,.hero-archive,.hero-bottom-note { display:none; }
-.hero h1 { margin:0 0 12px; color:#fff; font-size:clamp(28px,4vw,40px); line-height:1.05; letter-spacing:-1px; }
+.hero h1 { margin:0 0 12px; color:#fff; font-size:24px; line-height:1.05; letter-spacing:-1px; }
 .hero-tagline { max-width:38ch; margin:0 0 22px; color:var(--near-white); font-size:15px; line-height:1.35; }
 .short-rule { display:none; }
 .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
