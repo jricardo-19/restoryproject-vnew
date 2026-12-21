@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Play } from "lucide-react";
 import { Header } from "./components/layout/Header";
 import { HeroSection } from "./pages/HeroSection";
@@ -21,6 +21,32 @@ function SectionFallback() {
 
 export default function App() {
   const { lightbox, openLightbox, closeLightbox, nextImage, prevImage } = useLightbox();
+
+  useEffect(() => {
+    const motionTargets = document.querySelectorAll(
+      "main > section, .project-card, .wisuda-card, .gallery-card, .connect-copy"
+    );
+    if (!("IntersectionObserver" in window)) return;
+
+    document.documentElement.classList.add("motion-enabled");
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+    motionTargets.forEach((target) => {
+      target.classList.add("motion-item");
+      observer.observe(target);
+    });
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("motion-enabled");
+    };
+  }, []);
 
   return (
     <>

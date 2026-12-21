@@ -65,3 +65,19 @@ p { color: var(--silver); }
   html { scroll-behavior:auto; }
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Motion system: subtle, fast, and consistent with the neutral palette. */
+.btn,.view-all,.outline-button,.instagram-button,.follow-top,.mobile-menu,.now-playing-link {
+  will-change: transform;
+}
+.btn:active,.view-all:active,.outline-button:active,.instagram-button:active,.follow-top:active,.now-playing-link:active {
+  transform:scale(.97);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .btn svg,.view-all svg,.outline-button svg,.instagram-button svg,.follow-top svg {
+    transition:transform .22s ease;
+  }
+  .btn:hover svg,.view-all:hover svg,.outline-button:hover svg,.instagram-button:hover svg,.follow-top:hover svg {
+    transform:translateX(3px);
+  }
+}

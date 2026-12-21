@@ -21,3 +21,11 @@
   .lb-next { right:8px; }
   .lb-close { top:10px; right:10px; }
 }
+
+
+@media (prefers-reduced-motion:no-preference) {
+  .lightbox { animation:lightboxFade .22s ease both; }
+  .lb-image img { animation:lightboxImageIn .32s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes lightboxFade { from { opacity:0; } to { opacity:1; } }
+  @keyframes lightboxImageIn { from { opacity:0; transform:scale(.975); } to { opacity:1; transform:scale(1); } }
+}

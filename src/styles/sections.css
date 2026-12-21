@@ -88,3 +88,51 @@ main > section { min-width:0; border-radius:8px; overflow:hidden; background:#ff
 .instagram-button { width:max-content; background:var(--mid); color:var(--text); box-shadow:var(--shadow-medium); }
 .instagram-button:hover { background:var(--card); transform:scale(1.03); }
 .instagram-button svg { width:16px; height:16px; }
+
+
+/* Scroll reveal and entrance motion */
+.motion-enabled .motion-item {
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .65s ease,transform .7s cubic-bezier(.2,.75,.25,1);
+}
+.motion-enabled .motion-item.is-visible {
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+.motion-enabled .project-card.motion-item:nth-child(2),
+.motion-enabled .wisuda-card.motion-item:nth-child(2),
+.motion-enabled .gallery-card.motion-item:nth-child(2) { transition-delay:70ms; }
+.motion-enabled .project-card.motion-item:nth-child(3),
+.motion-enabled .wisuda-card.motion-item:nth-child(3),
+.motion-enabled .gallery-card.motion-item:nth-child(3) { transition-delay:140ms; }
+.motion-enabled .project-card.motion-item:nth-child(4),
+.motion-enabled .wisuda-card.motion-item:nth-child(4),
+.motion-enabled .gallery-card.motion-item:nth-child(4) { transition-delay:210ms; }
+.motion-enabled .project-card.motion-item:nth-child(5),
+.motion-enabled .wisuda-card.motion-item:nth-child(5),
+.motion-enabled .gallery-card.motion-item:nth-child(5) { transition-delay:280ms; }
+.hero-left { animation:heroCopyIn .85s .12s cubic-bezier(.2,.75,.25,1) both; }
+.hero-main-image img { animation:heroPhotoIn 1.4s ease-out both; }
+.hero-photo::after { animation:heroShadeIn 1s ease-out both; }
+.project-card,.wisuda-card,.gallery-card {
+  transition:box-shadow .3s ease,border-radius .3s ease;
+}
+.project-card:hover,.wisuda-card:hover,.gallery-card:hover {
+  box-shadow:0 12px 28px rgba(0,0,0,.14);
+}
+.project-arrow { transition:transform .25s ease,background .25s ease; }
+.project-card:hover .project-arrow { transform:translate(2px,-2px); background:#333; }
+.about-background img,.kolab-photo-strip img,.connect-image>img {
+  transition:transform .8s cubic-bezier(.2,.75,.25,1);
+}
+.about:hover .about-background img,.kolaborasi-section:hover .kolab-photo-strip img,
+.connect:hover .connect-image>img { transform:scale(1.035); }
+.scroll-icon { animation:scrollNudge 2s 1.2s ease-in-out infinite; }
+@keyframes heroCopyIn {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes heroPhotoIn { from { transform:scale(1.045); } to { transform:scale(1); } }
+@keyframes heroShadeIn { from { opacity:.35; } to { opacity:1; } }
+@keyframes scrollNudge { 0%,100% { transform:translateY(0); } 50% { transform:translateY(4px); } }
