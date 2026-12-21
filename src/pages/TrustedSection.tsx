@@ -8,7 +8,10 @@ export function TrustedSection() {
   return (
     <section className="trusted" id="trusted">
       <div className="trusted-inner">
-        <span className="eyebrow trusted-eyebrow">DIPERCAYA OLEH</span>
+        <div className="trusted-head reveal-item">
+          <span className="eyebrow">PARTNER &amp; INSTANSI</span>
+          <h2>Kepercayaan &amp; Kolaborasi</h2>
+        </div>
         <div className="trust-track-wrap">
           <div className="trust-track">
             {marqueeItems.map((partner, index) => (

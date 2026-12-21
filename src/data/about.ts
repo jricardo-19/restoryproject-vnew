@@ -1,6 +1,3 @@
-import aboutBg from "../asset/beranda-img/IMG_4132.jpg";
-import aboutTeam from "../asset/beranda-img/@Restory.prjct-149.jpg";
-
 export const ABOUT_DATA = {
   eyebrow: "ABOUT RESTORY",
   headingLine1: "More Than a Project,",
@@ -10,8 +7,4 @@ export const ABOUT_DATA = {
   ctaLabel: "Lihat Product",
   ctaHref: "#product",
   polaroidCaption: "A MOMENT TO REMEMBER · RESTORY ARCHIVE",
-  images: {
-    background: { src: aboutBg, alt: "Dokumentasi kerumunan monokrom" },
-    team: { src: aboutTeam, alt: "Tim Restory Project" },
-  },
 };

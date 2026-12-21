@@ -1,29 +1,72 @@
-import { Instagram } from "lucide-react";
-import { INSTAGRAM_URL } from "../data/navigation";
+import { ArrowUpRight, Instagram, MapPin, MessageCircle } from "lucide-react";
+import { INSTAGRAM_URL, LOCATION_URL, WHATSAPP_URL } from "../data/navigation";
 import { CONTACT_DATA } from "../data/contact";
 import { LazyImage } from "../components/common/LazyImage";
-import { TornEdge } from "../components/common/TornEdge";
 
-/** Section ajakan terhubung melalui Instagram resmi Restory Project. */
+/** Section Contact dengan akses langsung WhatsApp, Instagram, dan Lokasi. */
 export function ContactSection() {
   return (
     <section className="connect" id="contact">
-      <div className="connect-image">
-        <LazyImage src={CONTACT_DATA.image.src} alt={CONTACT_DATA.image.alt} />
-        <TornEdge className="connect-tear" />
-        <span className="connect-brush">R</span>
-      </div>
-      <div className="connect-copy">
-        <span className="eyebrow">{CONTACT_DATA.eyebrow}</span>
-        <h2>{CONTACT_DATA.heading}</h2>
-        <a
-          className="instagram-button"
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Instagram /> {CONTACT_DATA.handle}
-        </a>
+      <div className="connect-inner">
+        <div className="connect-image reveal-item">
+          <LazyImage src={CONTACT_DATA.image.src} alt={CONTACT_DATA.image.alt} />
+        </div>
+
+        <div className="connect-copy">
+          <span className="eyebrow reveal-item">{CONTACT_DATA.eyebrow}</span>
+          <h2 className="reveal-item">{CONTACT_DATA.heading}</h2>
+          <p className="connect-desc reveal-item">{CONTACT_DATA.description}</p>
+
+          <div className="contact-channels">
+            <a
+              className="contact-channel-row reveal-item"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="contact-channel-icon" aria-hidden="true">
+                <MessageCircle />
+              </span>
+              <span className="contact-channel-meta">
+                <small>{CONTACT_DATA.whatsappLabel}</small>
+                <strong>{CONTACT_DATA.whatsappValue}</strong>
+              </span>
+              <ArrowUpRight className="contact-channel-arrow" aria-hidden="true" />
+            </a>
+
+            <a
+              className="contact-channel-row reveal-item"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="contact-channel-icon" aria-hidden="true">
+                <Instagram />
+              </span>
+              <span className="contact-channel-meta">
+                <small>{CONTACT_DATA.instagramLabel}</small>
+                <strong>{CONTACT_DATA.instagramValue}</strong>
+              </span>
+              <ArrowUpRight className="contact-channel-arrow" aria-hidden="true" />
+            </a>
+
+            <a
+              className="contact-channel-row reveal-item"
+              href={LOCATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="contact-channel-icon" aria-hidden="true">
+                <MapPin />
+              </span>
+              <span className="contact-channel-meta">
+                <small>{CONTACT_DATA.locationLabel}</small>
+                <strong>{CONTACT_DATA.locationValue}</strong>
+              </span>
+              <ArrowUpRight className="contact-channel-arrow" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
