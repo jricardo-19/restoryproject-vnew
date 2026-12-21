@@ -1,90 +1,39 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { HERO_DATA } from "../data/hero";
+import { INSTAGRAM_URL } from "../data/navigation";
 
-/** Hero section (above-the-fold): dimuat langsung agar LCP cepat. */
+/** Hero utama dengan foto dokumentasi sebagai pusat perhatian. */
 export function HeroSection() {
   const { images } = HERO_DATA;
 
   return (
     <section className="hero" id="home">
-      <div className="hero-left">
-        {/* Shape terpisah dari teks agar clip-path tidak memotong tulisan */}
-        <div className="hero-left-shape" />
-        <div className="hero-paper-grain" />
-        <div className="hero-title">
-          <h1>
-            {HERO_DATA.titleLine1}
-            <br />
-            {HERO_DATA.titleLine2}
-          </h1>
-        </div>
-        <p className="hero-tagline">
-          {HERO_DATA.taglineLine1}
-          <br />
-          {HERO_DATA.taglineLine2}
-        </p>
-        <span className="short-rule" />
-        <a className="scroll-link" href="#about">
-          <span className="scroll-icon">
-            <ArrowDown />
-          </span>
-          Scroll to explore
-        </a>
-      </div>
-
-      <div className="hero-photo">
+      <div className="hero-photo" aria-hidden="true">
         <div className="hero-main-image">
-          <img
-            src={images.main.src}
-            alt={images.main.alt}
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+          <img src={images.main.src} alt="" loading="eager" decoding="async" fetchPriority="high" />
         </div>
         <div className="hero-photo-shade" />
-        <div className="hero-archive">
-          {HERO_DATA.archiveCaption} <span>·</span> {HERO_DATA.archiveSub}
+      </div>
+
+      <div className="hero-left">
+        <span className="eyebrow">RESTORY PROJECT · BANDUNG — CIMAHI</span>
+        <h1>Setiap cerita layak diputar ulang.</h1>
+        <p className="hero-tagline">
+          Restory Project mengemas cerita dan kenangan menjadi karya yang bisa kamu nikmati lagi.
+          <br />{HERO_DATA.taglineLine1} {HERO_DATA.taglineLine2}
+        </p>
+        <div className="hero-actions">
+          <a className="btn primary-button" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Kunjungi Instagram <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a className="btn dark-button" href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer">
+            Buka Spotify <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
-      </div>
-
-      <div className="hero-left-tear tear-light">
-        <div className="torn-photo-wrap">
-          <img
-            src={images.tornPhoto.src}
-            alt={images.tornPhoto.alt}
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-      </div>
-
-      <div className="hero-right-archive">
-        <img
-          src={images.archive.src}
-          alt={images.archive.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div className="hero-extra-strip">
-        <img
-          src={images.extra1.src}
-          alt={images.extra1.alt}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          src={images.extra2.src}
-          alt={images.extra2.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div className="hero-bottom-note">
-        {HERO_DATA.locationNote} <span>{HERO_DATA.estYear}</span>
+        <a className="scroll-link" href="#about">
+          <span className="scroll-icon"><ArrowDown aria-hidden="true" /></span>
+          Kenali Restory Project
+        </a>
       </div>
     </section>
   );
