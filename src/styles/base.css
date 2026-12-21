@@ -28,7 +28,7 @@
 }
 *,*::before,*::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; background: var(--base); }
-body { margin: 0; padding: 0 0 calc(88px + env(safe-area-inset-bottom)); background: var(--base); color: var(--text); font-size: 14px; line-height: 1.4; }
+body { margin: 0; padding: 0; background: var(--base); color: var(--text); font-size: 14px; line-height: 1.4; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button:disabled { cursor: wait; }
@@ -67,10 +67,10 @@ p { color: var(--silver); }
 }
 
 /* Motion system: subtle, fast, and consistent with the neutral palette. */
-.btn,.view-all,.outline-button,.instagram-button,.follow-top,.mobile-menu,.now-playing-link {
+.btn,.view-all,.outline-button,.instagram-button,.follow-top,.mobile-menu {
   will-change: transform;
 }
-.btn:active,.view-all:active,.outline-button:active,.instagram-button:active,.follow-top:active,.now-playing-link:active {
+.btn:active,.view-all:active,.outline-button:active,.instagram-button:active,.follow-top:active {
   transform:scale(.97);
 }
 @media (prefers-reduced-motion:no-preference) {

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { LazyImage } from "../common/LazyImage";
 import { FOOTER_DATA } from "../../data/footer";
+import logoRs from "../../asset/logo-rs/logo-rs-hitam.png";
 
 /** Footer halaman dengan gambar latar monokrom, motto, dan hak cipta. */
 export function Footer() {
@@ -11,15 +12,8 @@ export function Footer() {
         <div className="footer-bg-shade" />
       </div>
       <div className="footer-inner">
-        <a href="#home" className="logo">
-          <span className="logo-symbol">
-            R<span>S</span>
-          </span>
-          <span className="logo-type">
-            RESTORY
-            <br />
-            PROJECT
-          </span>
+        <a href="#home" className="logo" aria-label="Restory Project — Beranda">
+          <img src={logoRs} alt="Restory Project" className="logo-img" />
         </a>
         <div className="footer-motto">
           {FOOTER_DATA.motto.map((word, index) => (

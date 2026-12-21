@@ -4,12 +4,14 @@ export interface NavLinkItem {
   active?: boolean;
 }
 
-export interface ProjectItem {
+export interface ProductItem {
   id: string;
-  cover: string;
+  badge: string;
   title: string;
-  tag: string;
-  /** Loader async agar foto detail (2-3MB/foto) hanya dimuat saat user membuka lightbox */
+  description: string;
+  highlights: string[];
+  cover: string;
+  /** Loader async agar foto detail hanya dimuat saat user membuka lightbox */
   loadImages: () => Promise<string[]>;
 }
 

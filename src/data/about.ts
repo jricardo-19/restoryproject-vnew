@@ -7,8 +7,8 @@ export const ABOUT_DATA = {
   headingLine2: "It's a Movement.",
   description:
     "Restory Project adalah inisiatif kreatif yang mengabadikan momen menjadi cerita, ide menjadi dampak, dan acara menjadi kenangan tak terlupakan.",
-  ctaLabel: "Lihat Projects",
-  ctaHref: "#projects",
+  ctaLabel: "Lihat Product",
+  ctaHref: "#product",
   polaroidCaption: "A MOMENT TO REMEMBER · RESTORY ARCHIVE",
   images: {
     background: { src: aboutBg, alt: "Dokumentasi kerumunan monokrom" },

@@ -1,6 +1,6 @@
-import heroMain from "../asset/beranda-img/REI05298.jpg";
-import heroArchive from "../asset/beranda-img/SMK1-163.jpg";
-import heroExtra1 from "../asset/beranda-img/@Restory.prjct-144.jpg";
+import heroMain from "../asset/beranda-img/drone-arial-sman5.jpg";
+import heroArchive from "../asset/beranda-img/SD BIMASENA 2026-134.jpg";
+import heroExtra1 from "../asset/wisuda-img/FIN05782.jpg";
 import heroExtra2 from "../asset/beranda-img/drone-arial-sman5.jpg";
 import heroTornPhoto from "../asset/beranda-img/SMK1-55.jpg";
 

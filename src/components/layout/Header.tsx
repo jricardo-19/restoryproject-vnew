@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Instagram, Menu, X } from "lucide-react";
 import { INSTAGRAM_URL, NAV_LINKS } from "../../data/navigation";
+import logoRs from "../../asset/logo-rs/logo-rs-hitam.png";
 
 /** Sticky navigation con pill states and keyboard-accessible mobile menu. */
 export function Header() {
@@ -31,8 +32,7 @@ export function Header() {
   return (
     <header className="header">
       <a href="#home" className="logo" aria-label="Restory Project — Beranda" onClick={closeMenu}>
-        <span className="logo-symbol" aria-hidden="true">R<span>.</span></span>
-        <span className="logo-type">RESTORY<br />PROJECT</span>
+        <img src={logoRs} alt="Restory Project" className="logo-img" />
       </a>
       <nav id="primary-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Navigasi utama">
         {NAV_LINKS.map((item) => (
