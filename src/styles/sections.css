@@ -302,7 +302,41 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
   display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px;
 }
 .detail-gallery-head h2 { margin:0; font-size:26px; letter-spacing:-.5px; }
+.detail-gallery-actions { display:flex; align-items:center; gap:12px; }
 .detail-loading-note { color:var(--silver); font-size:12px; }
+
+/* Instagram Reels Video Cards in Karya Section */
+.detail-reels-grid {
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-bottom:22px;
+}
+.detail-reel-card {
+  position:relative; display:block; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+  background:#121212; box-shadow:var(--shadow-medium);
+}
+.detail-reel-card img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .4s ease; }
+.detail-reel-card:hover img { transform:scale(1.04); filter:brightness(.8); }
+.detail-reel-overlay {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:18px;
+  background:linear-gradient(180deg, rgba(14,14,14,.35) 0%, transparent 45%, rgba(14,14,14,.86) 100%);
+}
+.detail-reel-badge {
+  align-self:flex-start; display:inline-flex; align-items:center; gap:6px;
+  padding:6px 11px; border-radius:9999px;
+  background:rgba(255,255,255,.92); color:#171717;
+  font-size:10px; font-weight:700; letter-spacing:1px;
+}
+.detail-reel-badge svg { width:13px; height:13px; }
+.detail-reel-bottom {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:14px; color:#ffffff;
+}
+.detail-reel-bottom strong { display:block; font-size:16px; line-height:1.25; }
+.detail-reel-bottom span { font-size:12px; color:rgba(255,255,255,.8); }
+.detail-reel-play {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%;
+  background:#ffffff; color:#171717; transition:transform .25s ease;
+}
+.detail-reel-card:hover .detail-reel-play { transform:scale(1.08); }
+.detail-reel-play svg { width:18px; height:18px; margin-left:2px; }
 .detail-gallery-grid {
   display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;
 }
@@ -320,6 +354,71 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 }
 .detail-gallery-card:hover .detail-gallery-zoom { opacity:1; transform:scale(1); }
 .detail-gallery-zoom svg { width:16px; height:16px; }
+
+/* 3. Price List Section */
+.detail-pricelist { padding:60px var(--gutter); background:#f7f7f7; border-top:1px solid #e8e8e8; content-visibility:auto; contain-intrinsic-size:auto 620px; }
+.detail-pricelist-inner,
+.detail-kolab-inner { max-width:1360px; margin:0 auto; }
+.detail-pricelist-head { margin-bottom:28px; }
+.detail-pricelist-head h2 { margin:0; font-size:clamp(24px,3vw,32px); letter-spacing:-.5px; }
+.pricelist-grid {
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; align-items:stretch;
+}
+.pricelist-card {
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:28px 24px; border-radius:14px; background:#ffffff; border:1px solid #e2e2e2;
+  box-shadow:var(--shadow-medium);
+}
+.pricelist-card-header { padding-bottom:18px; border-bottom:1px solid #ececec; margin-bottom:18px; }
+.pricelist-area {
+  display:inline-block; margin-bottom:8px; padding:4px 10px; border-radius:9999px;
+  background:#f1f1f1; color:var(--silver); font-size:10px; font-weight:700; letter-spacing:1px;
+}
+.pricelist-card-header h3 { margin:0 0 4px; font-size:18px; color:var(--text); }
+.pricelist-subtitle { margin:0 0 14px; font-size:12px; font-weight:700; letter-spacing:.7px; color:var(--silver); }
+.pricelist-price-box { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.pricelist-old { color:#888888; font-size:14px; text-decoration:line-through; }
+.pricelist-new { color:#171717; font-size:28px; font-weight:700; letter-spacing:-.6px; }
+.pricelist-columns { display:grid; gap:18px; flex:1; }
+.pricelist-columns.is-two-col { grid-template-columns:1fr 1fr; }
+.pricelist-items,
+.pricelist-col-terms ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+.pricelist-items li { position:relative; padding-left:14px; font-size:13px; color:var(--text); line-height:1.4; }
+.pricelist-items li::before {
+  content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:#171717;
+}
+.pricelist-col-terms { margin-top:14px; padding-top:12px; border-top:1px dashed #e2e2e2; }
+.pricelist-col-terms strong { display:block; margin-bottom:6px; font-size:12px; color:var(--text); }
+.pricelist-col-terms li { font-size:12px; color:var(--silver); line-height:1.4; }
+.pricelist-card-footer { margin-top:22px; padding-top:16px; border-top:1px solid #ececec; }
+.pricelist-card-footer .btn { width:100%; }
+.pricelist-card-footer .btn svg { width:15px; height:15px; }
+
+.pricelist-notes {
+  margin-top:24px; padding:24px 28px; border-radius:12px;
+  background:#ffffff; border:1px solid #e2e2e2;
+}
+.pricelist-notes h3 { margin:0 0 12px; font-size:18px; }
+.pricelist-notes ul { margin:0; padding-left:18px; display:grid; gap:8px; color:var(--silver); font-size:13px; line-height:1.5; }
+
+.pricelist-custom {
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  padding:28px 32px; border-radius:14px; background:#ffffff; border:1px solid #e2e2e2;
+}
+.pricelist-custom h3 { margin:0 0 8px; font-size:20px; }
+.pricelist-custom p { margin:0; max-width:56ch; color:var(--silver); font-size:14px; line-height:1.5; }
+
+/* 4. Kolaborasi & CTA WhatsApp Section on Product Pages */
+.detail-kolab { padding:56px var(--gutter); background:#141414; color:#ffffff; }
+.detail-kolab-inner {
+  display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;
+}
+.detail-kolab-copy { max-width:600px; }
+.detail-kolab-copy .eyebrow { color:rgba(255,255,255,.68); }
+.detail-kolab-copy h2 { margin:0 0 12px; color:#ffffff; font-size:clamp(24px,3vw,34px); line-height:1.15; letter-spacing:-.6px; }
+.detail-kolab-copy p { margin:0; color:rgba(255,255,255,.82); font-size:15px; line-height:1.55; }
+.detail-kolab-cta { display:flex; flex-wrap:wrap; gap:12px; }
+.detail-kolab-cta .btn svg { width:16px; height:16px; }
 
 .detail-pager { padding:36px var(--gutter) 56px; background:#f7f7f7; border-top:1px solid #e8e8e8; }
 .detail-pager-inner {

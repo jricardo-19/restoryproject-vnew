@@ -13,10 +13,7 @@ const loadExtraSlides = () =>
     import("../asset/beranda-img/@Restory.prjct-149.jpg"),
   ]).then((mods) => mods.map((m) => m.default));
 
-/**
- * Halaman Beranda & About yang menyatu dalam satu kanvas full-screen.
- * Hanya slide pertama yang dimuat saat initial paint; slide berikutnya dimuat saat idle.
- */
+
 export function HeroSection() {
   const [slides, setSlides] = useState<string[]>([HERO_DATA.images.main.src]);
   const [activeSlide, setActiveSlide] = useState(0);

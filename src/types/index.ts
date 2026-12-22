@@ -4,18 +4,52 @@ export interface NavLinkItem {
   active?: boolean;
 }
 
-export interface ProductItem {
+export interface InstagramReelItem {
+  title: string;
+  label: string;
+  url: string;
+  cover: string;
+}
+
+export interface PriceListColumn {
+  heading?: string;
+  items: string[];
+  terms?: string[];
+}
+
+export interface PriceListPackage {
+  area?: string;
+  title: string;
+  subtitle?: string;
+  originalPrice: string;
+  price: string;
+  columns: PriceListColumn[];
+}
+
+export interface ProductPriceList {
+  title: string;
+  packages: PriceListPackage[];
+  notesTitle: string;
+  notes: string[];
+}
+
+export interface ProductSummaryItem {
   id: string;
   badge: string;
   title: string;
-  subtitle: string;
   description: string;
+  highlights: string[];
+  cover: string;
+}
+
+export interface ProductItem extends ProductSummaryItem {
+  subtitle: string;
   overview: string;
   idealFor: string[];
-  highlights: string[];
   deliverables: string[];
-  cover: string;
-  /** Loader async agar foto detail hanya dimuat saat user membuka detail/lightbox */
+  instagramReels?: InstagramReelItem[];
+  priceList?: ProductPriceList;
+  /** Loader async agar foto detail hanya dimuat saat user membuka halaman detail/lightbox */
   loadImages: () => Promise<string[]>;
 }
 

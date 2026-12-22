@@ -8,7 +8,10 @@ const TrustedSection = lazy(() => import("./pages/TrustedSection"));
 const ProductSection = lazy(() => import("./pages/ProductSection"));
 const KolaborasiSection = lazy(() => import("./pages/KolaborasiSection"));
 const ContactSection = lazy(() => import("./pages/ContactSection"));
-const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
+const AfterMoviePage = lazy(() => import("./pages/products/AfterMoviePage"));
+const YearbookPage = lazy(() => import("./pages/products/YearbookPage"));
+const WisudaPage = lazy(() => import("./pages/products/WisudaPage"));
+const EventPage = lazy(() => import("./pages/products/EventPage"));
 const Footer = lazy(() => import("./components/layout/Footer"));
 const Lightbox = lazy(() => import("./components/modal/Lightbox"));
 
@@ -128,12 +131,34 @@ export default function App() {
       <main>
         {currentProductId ? (
           <Suspense fallback={<SectionFallback />}>
-            <ProductDetailPage
-              productId={currentProductId}
-              onNavigateHome={navigateToHome}
-              onSelectProduct={navigateToProduct}
-              onOpenGallery={openLightbox}
-            />
+            {currentProductId === "after-movie" && (
+              <AfterMoviePage
+                onNavigateHome={navigateToHome}
+                onSelectProduct={navigateToProduct}
+                onOpenGallery={openLightbox}
+              />
+            )}
+            {currentProductId === "yearbook" && (
+              <YearbookPage
+                onNavigateHome={navigateToHome}
+                onSelectProduct={navigateToProduct}
+                onOpenGallery={openLightbox}
+              />
+            )}
+            {currentProductId === "wisuda" && (
+              <WisudaPage
+                onNavigateHome={navigateToHome}
+                onSelectProduct={navigateToProduct}
+                onOpenGallery={openLightbox}
+              />
+            )}
+            {currentProductId === "event" && (
+              <EventPage
+                onNavigateHome={navigateToHome}
+                onSelectProduct={navigateToProduct}
+                onOpenGallery={openLightbox}
+              />
+            )}
           </Suspense>
         ) : (
           <>
