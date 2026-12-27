@@ -246,6 +246,13 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 .contact-channel-meta strong { color:var(--text); font-size:15px; font-weight:700; }
 .contact-channel-arrow { width:18px; height:18px; color:var(--silver); transition:transform .22s ease, color .22s ease; }
 .contact-channel-row:hover .contact-channel-arrow { transform:translate(2px,-2px); color:var(--text); }
+.contact-nap-sub { font-size:11px; color:var(--silver); margin-top:2px; }
+.contact-nap-meta {
+  display:flex; flex-wrap:wrap; gap:14px 22px; margin-top:18px; padding-top:16px;
+  border-top:1px solid #ececec; color:var(--silver); font-size:12px;
+}
+.contact-nap-meta span { display:inline-flex; align-items:center; gap:7px; }
+.contact-nap-meta svg { width:14px; height:14px; color:var(--text); }
 
 /* Dedicated Product Detail Pages */
 .product-detail-page { width:100%; background:#ffffff; }
@@ -296,6 +303,25 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
   border-radius:50%; background:#171717; color:#ffffff;
 }
 .detail-check svg { width:13px; height:13px; }
+
+/* Extra Specs (Yearbook Print Specs & Event Client Cases) */
+.detail-extra-section { padding:48px var(--gutter); background:#f7f7f7; border-bottom:1px solid #ececec; }
+.detail-extra-inner { max-width:1360px; margin:0 auto; }
+.detail-extra-inner h2 { margin:0 0 22px; font-size:clamp(22px,2.8vw,30px); letter-spacing:-.4px; }
+.print-specs-grid,
+.client-cases-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+.print-spec-card,
+.client-case-card {
+  padding:20px 22px; border-radius:10px; background:#ffffff; border:1px solid #e4e4e4;
+}
+.print-spec-card small,
+.client-case-card small {
+  display:block; margin-bottom:6px; color:var(--silver);
+  font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+}
+.print-spec-card strong { font-size:15px; color:var(--text); line-height:1.4; }
+.client-case-card h3 { margin:0 0 6px; font-size:17px; color:var(--text); }
+.client-case-card p { margin:0; font-size:13px; color:var(--silver); line-height:1.5; }
 
 .detail-gallery { padding:56px var(--gutter); background:#ffffff; content-visibility:auto; contain-intrinsic-size:auto 540px; }
 .detail-gallery-head {
@@ -440,14 +466,13 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 }
 .detail-pager-home:hover { background:#333333; }
 
-/* Repeating Scroll-Reveal Motion across ALL pages */
+/* Scroll-Reveal Motion across ALL pages — never hides text from DOM/crawlers */
 .motion-enabled .reveal-item {
-  opacity:0;
-  transform:translate3d(0, 26px, 0);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+  opacity:1;
+  transform:translate3d(0, 14px, 0);
+  transition:transform .65s cubic-bezier(.22,1,.36,1);
 }
 .motion-enabled .reveal-item.is-visible {
-  opacity:1;
   transform:translate3d(0, 0, 0);
 }
 .motion-enabled .reveal-item:nth-child(2) { transition-delay:60ms; }

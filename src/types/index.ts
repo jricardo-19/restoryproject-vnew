@@ -42,6 +42,17 @@ export interface ProductSummaryItem {
   cover: string;
 }
 
+export interface PrintSpecItem {
+  label: string;
+  value: string;
+}
+
+export interface ClientCaseItem {
+  name: string;
+  category: string;
+  detail: string;
+}
+
 export interface ProductItem extends ProductSummaryItem {
   subtitle: string;
   overview: string;
@@ -49,6 +60,8 @@ export interface ProductItem extends ProductSummaryItem {
   deliverables: string[];
   instagramReels?: InstagramReelItem[];
   priceList?: ProductPriceList;
+  printSpecs?: PrintSpecItem[];
+  clientCases?: ClientCaseItem[];
   /** Loader async agar foto detail hanya dimuat saat user membuka halaman detail/lightbox */
   loadImages: () => Promise<string[]>;
 }

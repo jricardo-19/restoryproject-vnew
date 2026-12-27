@@ -5,17 +5,35 @@ import { ABOUT_DATA } from "../data/about";
 import { INSTAGRAM_URL } from "../data/navigation";
 import logoRsWhite from "../asset/logo-rs/logo-rs.png";
 
-const loadExtraSlides = () =>
+interface SlideItem {
+  src: string;
+  alt: string;
+}
+
+const INITIAL_SLIDE: SlideItem = {
+  src: HERO_DATA.images.main.src,
+  alt: "Dokumentasi foto angkatan siswa SMA di Bandung dan Cimahi oleh Restory Project",
+};
+
+const loadExtraSlides = (): Promise<SlideItem[]> =>
   Promise.all([
     import("../asset/beranda-img/@Restory.prjct-144.jpg"),
     import("../asset/beranda-img/drone-arial-sman5.jpg"),
     import("../asset/beranda-img/SMK1-163.jpg"),
     import("../asset/beranda-img/@Restory.prjct-149.jpg"),
-  ]).then((mods) => mods.map((m) => m.default));
+  ]).then(([s1, s2, s3, s4]) => [
+    { src: s1.default, alt: "Sesi foto kebersamaan aftermovie sekolah di Cimahi oleh Restory Project" },
+    { src: s2.default, alt: "Foto udara drone aerial dokumentasi angkatan SMAN 5 Cimahi oleh Restory Project" },
+    { src: s3.default, alt: "Dokumentasi acara perpisahan dan yearbook SMKN 1 Cimahi oleh Restory Project" },
+    { src: s4.default, alt: "Tim kreatif fotografi dan videografi Restory Project Bandung Cimahi" },
+  ]);
 
-
+/**
+ * Halaman Beranda & About yang menyatu dalam satu kanvas full-screen.
+ * Hanya slide pertama yang dimuat saat initial paint; slide berikutnya dimuat saat idle.
+ */
 export function HeroSection() {
-  const [slides, setSlides] = useState<string[]>([HERO_DATA.images.main.src]);
+  const [slides, setSlides] = useState<SlideItem[]>([INITIAL_SLIDE]);
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
@@ -29,7 +47,7 @@ export function HeroSection() {
       loadExtraSlides()
         .then((extra) => {
           if (cancelled) return;
-          setSlides([HERO_DATA.images.main.src, ...extra]);
+          setSlides([INITIAL_SLIDE, ...extra]);
           intervalId = window.setInterval(() => {
             setActiveSlide((prev) => (prev + 1) % (1 + extra.length));
           }, 4500);
@@ -39,7 +57,7 @@ export function HeroSection() {
         });
     };
 
-    if ("requestIdleCallback" in window) {
+    if (typeof window.requestIdleCallback === "function") {
       const idleId = window.requestIdleCallback(startSlideshow, { timeout: 1500 });
       return () => {
         cancelled = true;
@@ -48,46 +66,45 @@ export function HeroSection() {
       };
     }
 
-    const timeoutId = window.setTimeout(startSlideshow, 800);
+    const timeoutId = globalThis.setTimeout(startSlideshow, 800);
     return () => {
       cancelled = true;
-      window.clearTimeout(timeoutId);
-      if (intervalId) window.clearInterval(intervalId);
+      globalThis.clearTimeout(timeoutId);
+      if (intervalId) globalThis.clearInterval(intervalId);
     };
   }, []);
 
   return (
     <section className="hero-about-unified">
-      <div className="hero-bg-stage" aria-hidden="true">
+      <div className="hero-bg-stage">
         <div className="hero-bg-sticky">
-          {slides.map((src, index) => (
+          {slides.map((slide, index) => (
             <img
-              key={src}
-              src={src}
-              alt=""
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
               className={`hero-bg-slide ${index === activeSlide ? "is-active" : ""}`}
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
               fetchPriority={index === 0 ? "high" : "low"}
             />
           ))}
-          <div className="hero-bg-scrim" />
+          <div className="hero-bg-scrim" aria-hidden="true" />
         </div>
       </div>
 
       {/* Bagian 1: Beranda (#home) */}
       <div className="unified-home" id="home">
         <div className="unified-home-inner">
-          
-            
-          <p>RESTORY PROJECT · BANDUNG — CIMAHI</p>  
-          
-          <h1 className="reveal-item">Setiap cerita layak diputar ulang.</h1>
-          <p className="hero-tagline reveal-item">
-            Restory Project mengemas cerita dan kenangan menjadi karya yang bisa kamu nikmati lagi.{" "}
-            {HERO_DATA.taglineLine1} {HERO_DATA.taglineLine2}
+          <span className="hero-pill">
+            <span className="hero-pill-dot" aria-hidden="true" />
+            RESTORY PROJECT · BANDUNG — CIMAHI
+          </span>
+          <h1>Jasa Aftermovie, Yearbook, Foto Wisuda &amp; Dokumentasi Event Bandung Cimahi.</h1>
+          <p className="hero-tagline">
+            Setiap cerita layak diputar ulang. Restory Project mengemas momen sekolah, wisuda, dan acara resmi menjadi karya yang bisa kamu nikmati lagi.
           </p>
-          <div className="hero-actions reveal-item">
+          <div className="hero-actions">
             <a className="btn hero-btn-light" href="#product">
               Lihat Product <ArrowDown aria-hidden="true" />
             </a>
@@ -102,7 +119,12 @@ export function HeroSection() {
               Kenali Restory Project
             </a>
             <div className="hero-slide-dots" aria-hidden="true">
-              
+              {slides.map((slide, index) => (
+                <span
+                  key={slide.src}
+                  className={`hero-slide-dot ${index === activeSlide ? "is-active" : ""}`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -112,7 +134,7 @@ export function HeroSection() {
       <div className="unified-about" id="about">
         <div className="unified-about-grid">
           <div className="unified-about-brand reveal-item">
-            <img src={logoRsWhite} alt="Restory Project" className="unified-about-logo" decoding="async" />
+            <img src={logoRsWhite} alt="Logo Restory Project Bandung Cimahi" className="unified-about-logo" decoding="async" />
             <span className="unified-about-est">{HERO_DATA.estYear} · {HERO_DATA.locationNote}</span>
           </div>
 

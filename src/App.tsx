@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Header } from "./components/layout/Header";
 import { HeroSection } from "./pages/HeroSection";
-import { PRODUCTS_DATA } from "./data/products";
+import { getPathByProductId, getSeoByPath, SITE_URL } from "./data/seo";
 import { useLightbox } from "./hooks/useLightbox";
 
 const TrustedSection = lazy(() => import("./pages/TrustedSection"));
@@ -19,41 +19,66 @@ function SectionFallback() {
   return <div className="section-fallback" aria-hidden="true" />;
 }
 
-function getProductIdFromHash(hash: string): string | null {
-  const match = hash.match(/^#\/product\/([a-z0-9-]+)$/i);
-  if (!match) return null;
-  const exists = PRODUCTS_DATA.some((item) => item.id === match[1]);
-  return exists ? match[1] : null;
+function updateHeadMetadata(pathname: string) {
+  const meta = getSeoByPath(pathname);
+  const canonicalUrl = `${SITE_URL}${meta.path === "/" ? "/" : meta.path}`;
+
+  document.title = meta.title;
+
+  const setMeta = (selector: string, content: string) => {
+    const el = document.querySelector<HTMLMetaElement>(selector);
+    if (el) el.setAttribute("content", content);
+  };
+
+  setMeta('meta[name="description"]', meta.description);
+  setMeta('meta[property="og:title"]', meta.title);
+  setMeta('meta[property="og:description"]', meta.description);
+  setMeta('meta[property="og:url"]', canonicalUrl);
+  setMeta('meta[name="twitter:title"]', meta.title);
+  setMeta('meta[name="twitter:description"]', meta.description);
+
+  const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
 }
 
 export default function App() {
   const { lightbox, openLightbox, closeLightbox, nextImage, prevImage } = useLightbox();
-  const [currentProductId, setCurrentProductId] = useState<string | null>(() =>
-    getProductIdFromHash(window.location.hash)
+  const [currentProductId, setCurrentProductId] = useState<string | null>(
+    () => getSeoByPath(window.location.pathname).productId
   );
 
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentProductId(getProductIdFromHash(window.location.hash));
+    updateHeadMetadata(window.location.pathname);
+
+    const onPopState = () => {
+      setCurrentProductId(getSeoByPath(window.location.pathname).productId);
+      updateHeadMetadata(window.location.pathname);
     };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   const navigateToProduct = useCallback((productId: string) => {
-    window.location.hash = `#/product/${productId}`;
+    const targetPath = getPathByProductId(productId);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, "", targetPath);
+    }
     setCurrentProductId(productId);
+    updateHeadMetadata(targetPath);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const navigateToHome = useCallback((targetHash = "#home") => {
-    if (window.location.hash.startsWith("#/product/")) {
-      window.history.pushState(null, "", targetHash);
+    const targetUrl = targetHash && targetHash !== "#home" ? `/${targetHash}` : "/";
+    if (window.location.pathname !== "/") {
+      window.history.pushState(null, "", targetUrl);
       setCurrentProductId(null);
+      updateHeadMetadata("/");
     }
     window.requestAnimationFrame(() => {
       window.setTimeout(() => {
-        if (targetHash === "#home") {
+        if (!targetHash || targetHash === "#home") {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
@@ -63,7 +88,7 @@ export default function App() {
     });
   }, []);
 
-  // Animasi scroll berulang untuk setiap elemen .reveal-item di semua halaman
+  // Animasi scroll ringan yang menjaga semua teks tetap terlihat oleh crawler & DOM
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,7 +106,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
     );
 
     const observed = new WeakSet<Element>();
@@ -96,7 +121,6 @@ export default function App() {
 
     observeNode(document);
 
-    // Pantau hanya elemen baru yang ditambahkan ke DOM oleh Suspense
     const mainEl = document.querySelector("main");
     const mutationObserver = mainEl
       ? new MutationObserver((mutations) => {

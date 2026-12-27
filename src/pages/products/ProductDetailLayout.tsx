@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Instagram, MessageCircle, Play, ZoomIn } from "lucide-react";
 import { PRODUCTS_DATA } from "../../data/products";
-import { INSTAGRAM_URL, WHATSAPP_URL } from "../../data/navigation";
+import { buildWhatsAppUrl, INSTAGRAM_URL } from "../../data/navigation";
 import { LazyImage } from "../../components/common/LazyImage";
 import type { ProductItem } from "../../types";
 
@@ -19,7 +19,7 @@ interface ProductDetailLayoutProps extends ProductPageProps {
  * Layout 4-bagian untuk ke-4 halaman detail product:
  * 1. Hero Product (penjelasan profesional)
  * 2. Karya / The Result (foto galeri + link video Instagram Reels)
- * 3. Price List (sesuai PDF)
+ * 3. Price List (sesuai PDF) + spesifikasi cetak/klien
  * 4. Kolaborasi & CTA ke WhatsApp
  */
 export function ProductDetailLayout({
@@ -33,18 +33,22 @@ export function ProductDetailLayout({
   const prevProduct = PRODUCTS_DATA[(safeIndex - 1 + PRODUCTS_DATA.length) % PRODUCTS_DATA.length];
   const nextProduct = PRODUCTS_DATA[(safeIndex + 1) % PRODUCTS_DATA.length];
 
-  const [gallery, setGallery] = useState<string[]>([product.cover]);
+  const [gallery, setGallery] = useState<string[]>(() => (product.cover ? [product.cover] : []));
   const [loadingGallery, setLoadingGallery] = useState(true);
+
+  const serviceWaUrl = buildWhatsAppUrl(product.title);
 
   useEffect(() => {
     let active = true;
     setLoadingGallery(true);
-    setGallery([product.cover]);
+    setGallery(product.cover ? [product.cover] : []);
 
     product
       .loadImages()
       .then((imgs) => {
-        if (active && imgs.length > 0) setGallery(imgs);
+        if (!active) return;
+        const cleanImgs = imgs.filter((src) => Boolean(src));
+        if (cleanImgs.length > 0) setGallery(cleanImgs);
       })
       .catch((error) => {
         console.error("Gagal memuat galeri detail produk:", error);
@@ -58,12 +62,16 @@ export function ProductDetailLayout({
     };
   }, [product]);
 
+  const scrollToPriceList = () => {
+    document.getElementById("pricelist")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <article className="product-detail-page">
       {/* 1. HERO PRODUCT */}
       <section className="detail-hero">
         <div className="detail-hero-inner">
-          <div className="detail-topbar reveal-item">
+          <div className="detail-topbar">
             <button
               type="button"
               className="detail-back-btn"
@@ -79,24 +87,30 @@ export function ProductDetailLayout({
 
           <div className="detail-hero-grid">
             <div className="detail-hero-copy">
-              <span className="eyebrow reveal-item">{product.badge}</span>
-              <h1 className="reveal-item">{product.title}</h1>
-              <p className="detail-subtitle reveal-item">{product.subtitle}</p>
-              <p className="detail-overview reveal-item">{product.overview}</p>
+              <span className="eyebrow">{product.badge}</span>
+              <h1>{product.title}</h1>
+              <p className="detail-subtitle">{product.subtitle}</p>
+              <p className="detail-overview">{product.overview}</p>
 
-              <div className="detail-cta-row reveal-item">
-                <a className="btn primary-button" href="#pricelist">
+              <div className="detail-cta-row">
+                <button
+                  type="button"
+                  className="btn primary-button"
+                  onClick={scrollToPriceList}
+                >
                   Lihat Price List <ArrowRight aria-hidden="true" />
-                </a>
-                <a className="btn outline-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                </button>
+                <a className="btn outline-button" href={serviceWaUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle aria-hidden="true" /> Konsultasi WhatsApp
                 </a>
               </div>
             </div>
 
-            <div className="detail-hero-cover reveal-item">
-              <LazyImage src={product.cover} alt={product.title} eager />
-            </div>
+            {product.cover && (
+              <div className="detail-hero-cover">
+                <LazyImage src={product.cover} alt={`${product.title} — Restory Project Bandung Cimahi`} eager />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -132,6 +146,42 @@ export function ProductDetailLayout({
         </div>
       </section>
 
+      {/* Spesifikasi Cetak (Yearbook) atau Klien/Studi Kasus (Event) */}
+      {product.printSpecs && product.printSpecs.length > 0 && (
+        <section className="detail-extra-section">
+          <div className="detail-extra-inner">
+            <span className="eyebrow">SPESIFIKASI CETAK</span>
+            <h2>Faktor Penentu Harga &amp; Kualitas Yearbook</h2>
+            <div className="print-specs-grid">
+              {product.printSpecs.map((spec) => (
+                <div className="print-spec-card reveal-item" key={spec.label}>
+                  <small>{spec.label}</small>
+                  <strong>{spec.value}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {product.clientCases && product.clientCases.length > 0 && (
+        <section className="detail-extra-section">
+          <div className="detail-extra-inner">
+            <span className="eyebrow">PORTFOLIO &amp; KLIEN RESMI</span>
+            <h2>Pengalaman Liputan Instansi, BUMN &amp; Komunitas</h2>
+            <div className="client-cases-grid">
+              {product.clientCases.map((client) => (
+                <div className="client-case-card reveal-item" key={client.name}>
+                  <small>{client.category}</small>
+                  <h3>{client.name}</h3>
+                  <p>{client.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 2. HALAMAN KARYA (Instagram Reels + Galeri Foto) */}
       <section className="detail-gallery" id="karya">
         <div className="detail-gallery-inner">
@@ -158,7 +208,7 @@ export function ProductDetailLayout({
                   rel="noopener noreferrer"
                   className="detail-reel-card reveal-item"
                 >
-                  <LazyImage src={reel.cover} alt={reel.title} />
+                  <LazyImage src={reel.cover} alt={`${reel.title} — Restory Project`} />
                   <div className="detail-reel-overlay">
                     <span className="detail-reel-badge">
                       <Instagram aria-hidden="true" /> INSTAGRAM REELS
@@ -187,7 +237,7 @@ export function ProductDetailLayout({
                 onClick={() => onOpenGallery(gallery, index)}
                 aria-label={`Perbesar foto ${index + 1} untuk ${product.title}`}
               >
-                <LazyImage src={src} alt={`${product.title} — ${index + 1}`} />
+                <LazyImage src={src} alt={`Portofolio ${product.title} ${index + 1} Bandung Cimahi`} />
                 <span className="detail-gallery-zoom" aria-hidden="true">
                   <ZoomIn />
                 </span>
@@ -249,7 +299,7 @@ export function ProductDetailLayout({
                     <div className="pricelist-card-footer">
                       <a
                         className="btn primary-button"
-                        href={WHATSAPP_URL}
+                        href={buildWhatsAppUrl(product.title, `${pkg.title} (${pkg.price})`)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -272,13 +322,13 @@ export function ProductDetailLayout({
           ) : (
             <div className="pricelist-custom reveal-item">
               <div>
-                <h3>Penawaran Disesuaikan dengan Kebutuhan Acara &amp; Angkatan</h3>
+                <h3>Penawaran Disesuaikan dengan Kebutuhan Acara</h3>
                 <p>
                   Hubungi tim Restory Project via WhatsApp untuk mendapatkan rincian paket, estimasi produksi,
                   serta penawaran resmi untuk {product.title}.
                 </p>
               </div>
-              <a className="btn primary-button" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn primary-button" href={serviceWaUrl} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden="true" /> Minta Price List via WhatsApp
               </a>
             </div>
@@ -293,11 +343,11 @@ export function ProductDetailLayout({
             <span className="eyebrow">KOLABORASI &amp; BOOKING</span>
             <h2>Siap Mengabadikan Momenmu Bersama Restory Project?</h2>
             <p>
-              Diskusikan konsep, jadwal pelaksanaan, dan kebutuhan dokumentasi tim Anda langsung melalui WhatsApp atau Instagram kami.
+              Diskusikan konsep, jadwal pelaksanaan, dan kebutuhan dokumentasi tim Anda langsung melalui WhatsApp (0812-2227-3349) atau Instagram kami.
             </p>
           </div>
           <div className="detail-kolab-cta reveal-item">
-            <a className="btn hero-btn-light" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn hero-btn-light" href={serviceWaUrl} target="_blank" rel="noopener noreferrer">
               <MessageCircle aria-hidden="true" /> Chat WhatsApp Sekarang
             </a>
             <a className="btn hero-btn-ghost" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">

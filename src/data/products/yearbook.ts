@@ -7,12 +7,12 @@ const base = PRODUCTS_DATA[1];
 export const YEARBOOK_PRODUCT: ProductItem = {
   ...base,
   subtitle:
-    "Buku kenangan berkonsep editorial dengan tata letak modern dan fotografi yang autentik.",
+    "Vendor yearbook dan buku tahunan sekolah Bandung & Cimahi berkonsep editorial dengan fotografi autentik.",
   overview:
-    "Kami menangani proses produksi Yearbook dari hulu ke hilir: mulai dari penyusunan konsep tema per kelas, sesi pemotretan di lokasi sekolah maupun outdoor, kurasi profil siswa, hingga desain layout cetak yang bersih dan bebas template generik.",
+    "Kami menangani proses produksi Yearbook dari hulu ke hilir: mulai dari penyusunan konsep tema per kelas, sesi pemotretan di lokasi sekolah maupun outdoor, kurasi profil siswa, hingga desain layout dan cetak yang bersih.",
   idealFor: [
-    "Panitia Buku Tahunan Sekolah",
-    "Kelas Akhir SD, SMP, SMA/SMK",
+    "Panitia Buku Tahunan Sekolah di Cimahi & Bandung",
+    "Kelas Akhir SD, SMP, SMA & SMK",
     "Komunitas & Angkatan Kuliah",
   ],
   deliverables: [
@@ -20,6 +20,12 @@ export const YEARBOOK_PRODUCT: ProductItem = {
     "Sesi Pemotretan Individu, Kelas & Guru",
     "Desain Layout Booklet Siap Cetak",
     "Salinan Digital Interaktif & File Master",
+  ],
+  printSpecs: [
+    { label: "Ukuran Buku", value: "A5, B5, atau A4 (Custom sesuai kebutuhan angkatan)" },
+    { label: "Jenis Kertas Isi", value: "Art Paper 150 gsm / Matte Paper 150 gsm" },
+    { label: "Laminasi Cover", value: "Doff (Matte), Glossy, atau Spot UV" },
+    { label: "Pilihan Jilid", value: "Hardcover Jahit Benang, Softcover Binding, atau Spiral" },
   ],
   loadImages: async () => {
     const [b1, b2, s1, s2, sk1, sm1] = await Promise.all([

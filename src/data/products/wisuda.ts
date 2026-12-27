@@ -6,27 +6,27 @@ const base = PRODUCTS_DATA[2];
 export const WISUDA_PRODUCT: ProductItem = {
   ...base,
   subtitle:
-    "Liputan prosesi kelulusan dan potret personal keluarga yang tertata rapi dan penuh makna.",
+    "Jasa foto wisuda outdoor, kampus, dan keluarga di Bandung & Cimahi (Unjani, Polban, ITB, UPI, Telkom, dan sekolah).",
   overview:
-    "Momen wisuda hanya terjadi sekali untuk setiap jenjang pendidikan. Tim kami bekerja dengan sistem pembagian titik kamera yang disiplin—mengawal momen resmi di panggung, ekspresi orang tua di bangku penonton, hingga sesi potret wisudawan setelah acara.",
+    "Momen wisuda hanya terjadi sekali untuk setiap jenjang pendidikan. Kami melayani sesi foto wisuda personal, sahabat, hingga keluarga di area kampus atau hotel pilihan Anda dengan tone daylight yang bersih, natural, dan elegan.",
   idealFor: [
-    "Wisuda Sekolah & Madrasah",
-    "Prosesi Pelepasan Siswa & Mahasiswa",
+    "Wisudawan Universitas di Bandung & Cimahi",
     "Sesi Foto Keluarga & Sahabat Wisuda",
+    "Kelulusan Sekolah (Paket Liputan Sekolah via Konsultasi)",
   ],
   deliverables: [
-    "Dokumentasi Lengkap Prosesi Panggung",
-    "Potret Wisudawan, Orang Tua & Guru",
-    "Video Highlight Momen Kelulusan",
-    "Galeri Online Terorganisir per Sesi",
+    "Sesi Foto Outdoor / Kampus / Hotel (1 Lokasi)",
+    "20–40 Foto Terbaik Terkurasi Sesuai Paket",
+    "Tone Daylight Clean & Elegan + Retouch Basic",
+    "File Rapi & Aman via Google Drive (± 3–7 Hari Kerja)",
   ],
   priceList: {
-    title: "Graduation Momment. by restory.prjct",
+    title: "Graduation Moment by restory.prjct",
     packages: [
       {
         title: "Graduation Basic",
-        originalPrice: "Price 400.000",
-        price: "Price 350.000",
+        originalPrice: "Harga Normal: Rp400.000",
+        price: "Rp350.000",
         columns: [
           {
             items: [
@@ -43,8 +43,8 @@ export const WISUDA_PRODUCT: ProductItem = {
       },
       {
         title: "Graduation Plus",
-        originalPrice: "Price 500.000",
-        price: "Price 400.000",
+        originalPrice: "Harga Normal: Rp500.000",
+        price: "Rp400.000",
         columns: [
           {
             items: [
@@ -61,8 +61,8 @@ export const WISUDA_PRODUCT: ProductItem = {
       },
       {
         title: "Graduation Complete",
-        originalPrice: "Price 700.000",
-        price: "Price 500.000",
+        originalPrice: "Harga Normal: Rp700.000",
+        price: "Rp500.000",
         columns: [
           {
             items: [

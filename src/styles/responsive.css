@@ -43,7 +43,9 @@
   .connect-inner { grid-template-columns:1fr; }
   .connect-image { min-height:220px; }
   .connect-copy { padding:28px var(--gutter) 36px; }
-  .detail-specs-inner { grid-template-columns:1fr; }
+  .detail-specs-inner,
+  .print-specs-grid,
+  .client-cases-grid { grid-template-columns:1fr; }
   .detail-reels-grid { grid-template-columns:1fr; }
   .pricelist-columns.is-two-col { grid-template-columns:1fr; }
   .detail-pager-inner { grid-template-columns:1fr; }
