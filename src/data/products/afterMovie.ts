@@ -1,6 +1,7 @@
 import { PRODUCTS_DATA } from "../products";
-import reelCover1 from "../../asset/aftermovie-img/@Restory.prjct-36.jpg";
-import reelCover2 from "../../asset/aftermovie-img/SMAN5-1.jpg";
+import reelCover1 from "../../asset/aftermovie-img/@Restory.prjct-10.jpg";
+import reelCover2 from "../../asset/aftermovie-img/DJI_20260503153656_0077_D.jpg";
+import detailCover from "../../asset/aftermovie-img/COVER.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[0];
@@ -10,6 +11,7 @@ const base = PRODUCTS_DATA[0];
 
 export const AFTER_MOVIE_PRODUCT: ProductItem = {
   ...base,
+  cover: detailCover,
   subtitle:
     "Film pendek dan dokumentasi foto angkatan di Bandung & Cimahi yang dirancang untuk diputar ulang bertahun-tahun kemudian.",
   overview:
@@ -178,12 +180,26 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
     ],
   },
   loadImages: async () => {
-    const [a2, a3, a4, a5] = await Promise.all([
-      import("../../asset/aftermovie-img/@Restory.prjct-36.jpg"),
-      import("../../asset/aftermovie-img/@Restory.prjct-61.jpg"),
-      import("../../asset/aftermovie-img/REI05037.jpg"),
-      import("../../asset/aftermovie-img/SMAN5-1.jpg"),
+    const [a1, a2, a3, a4, a5, a6, a7, a8] = await Promise.all([
+      import("../../asset/aftermovie-img/@Restory.prjct-27.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-52.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-86.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-95.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-115.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-124.jpg"),
+      import("../../asset/aftermovie-img/@Restory.prjct-144.jpg"),
+      import("../../asset/aftermovie-img/REI05207.jpg"),
     ]);
-    return [base.cover, a2.default, a3.default, a4.default, a5.default];
+    return [
+      detailCover,
+      a1.default,
+      a2.default,
+      a3.default,
+      a4.default,
+      a5.default,
+      a6.default,
+      a7.default,
+      a8.default,
+    ];
   },
 };

@@ -40,23 +40,18 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
   padding:clamp(44px,7vw,92px) var(--gutter);
   display:flex; align-items:flex-end;
 }
-.unified-home-inner { width:100%; max-width:680px; }
-.hero-pill {
-  display:inline-flex; align-items:center; gap:8px; margin-bottom:18px;
-  padding:7px 13px; border-radius:9999px;
-  background:rgba(255,255,255,.14); backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.22); color:#fff;
-  font-size:10px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase;
+.unified-home-inner { width:100%; max-width:920px; }
+.hero-subtitle {
+  margin:0 0 14px; color:#ffffff;
+  font-size:clamp(11px,1.1vw,14px); font-weight:700; line-height:1.35; letter-spacing:.8px;
+  text-transform:uppercase; white-space:nowrap;
 }
-.hero-pill-dot {
-  width:7px; height:7px; border-radius:50%; background:#ffffff;
-  animation:pulseDot 2.2s ease-in-out infinite;
-}
-.unified-home h1 {
+.hero-slogan {
   margin:0 0 16px; color:#ffffff;
-  font-size:clamp(36px,5.2vw,66px); line-height:1.02; letter-spacing:-2px;
+  font-family:"SpotifyMixUITitle", "SpotifyMixUI", "CircularSp-Arab", "CircularSp-Hebr", "CircularSp-Cyrl", "CircularSp-Grek", "CircularSp-Deva", "Helvetica Neue", Arial, sans-serif;
+  font-weight:700; font-size:clamp(38px,5.6vw,68px); line-height:1.02; letter-spacing:-2px;
 }
-.hero-tagline { max-width:46ch; margin:0 0 26px; color:rgba(255,255,255,.88); font-size:16px; line-height:1.48; }
+.hero-desc { max-width:56ch; margin:0 0 26px; color:rgba(255,255,255,.86); font-size:15px; line-height:1.55; }
 .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
 .hero-btn-light { background:#ffffff; color:#171717; }
 .hero-btn-light:hover { background:#e8e8e8; transform:scale(1.03); }
@@ -255,11 +250,10 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 .contact-nap-meta svg { width:14px; height:14px; color:var(--text); }
 
 /* Dedicated Product Detail Pages */
-.product-detail-page { width:100%; background:#ffffff; }
-.detail-hero { padding:36px var(--gutter) 56px; background:#f7f7f7; border-bottom:1px solid #e8e8e8; }
+.product-detail-page { width:100%; background:#ffffff; overflow:visible; }
+.detail-hero { padding:40px var(--gutter) 56px; background:#f7f7f7; border-bottom:1px solid #e8e8e8; }
 .detail-hero-inner,
 .detail-specs-inner,
-.detail-gallery-inner,
 .detail-pager-inner { max-width:1360px; margin:0 auto; }
 .detail-topbar {
   display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px;
@@ -323,24 +317,107 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 .client-case-card h3 { margin:0 0 6px; font-size:17px; color:var(--text); }
 .client-case-card p { margin:0; font-size:13px; color:var(--silver); line-height:1.5; }
 
-.detail-gallery { padding:56px var(--gutter); background:#ffffff; content-visibility:auto; contain-intrinsic-size:auto 540px; }
-.detail-gallery-head {
-  display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px;
+/* 2. Hasil Karya Kami — Desktop Sticky Scroll-Linked Horizontal Card Track */
+.detail-karya-section {
+  position:relative;
+  background:#ffffff;
+  border-bottom:1px solid #ececec;
+  overflow:visible;
 }
-.detail-gallery-head h2 { margin:0; font-size:26px; letter-spacing:-.5px; }
-.detail-gallery-actions { display:flex; align-items:center; gap:12px; }
+.karya-scroll-stage {
+  min-height:165vh;
+  position:relative;
+}
+.karya-sticky-frame {
+  position:sticky; top:68px;
+  height:calc(100vh - 68px); min-height:540px;
+  padding:28px var(--gutter);
+  display:flex; flex-direction:column; justify-content:center;
+  overflow:hidden;
+}
+/* Card Stack Wrapper */
+.karya-stack-shell {
+  position:relative; width:100%; max-width:1360px; margin:0 auto;
+  padding-top:16px;
+}
+.karya-stack-layer {
+  position:absolute; left:0; right:0; border-radius:20px; pointer-events:none;
+  border:1px solid #e2e2e2;
+}
+.karya-stack-layer-back {
+  top:0; bottom:18px;
+  transform:scale(.955) translate3d(0, -10px, 0);
+  background:#ececec; opacity:.75; z-index:0;
+}
+.karya-stack-layer-mid {
+  top:8px; bottom:10px;
+  transform:scale(.978) translate3d(0, -4px, 0);
+  background:#f3f3f3; opacity:.9; z-index:1;
+}
+.karya-stack-card {
+  position:relative; z-index:2;
+  padding:28px clamp(20px, 3vw, 36px);
+  border-radius:20px;
+  background:#f8f8f8;
+  border:1px solid #e0e0e0;
+  box-shadow:0 20px 48px rgba(0,0,0,.09);
+  display:flex; flex-direction:column; gap:20px;
+}
+/* Motion Blur to Reveal on the Card Stack container */
+.motion-enabled .reveal-blur-card {
+  opacity:.15;
+  filter:blur(10px);
+  transform:translate3d(0, 22px, 0) scale(.975);
+  transition:opacity .75s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+}
+.motion-enabled .reveal-blur-card.is-visible {
+  opacity:1;
+  filter:blur(0);
+  transform:translate3d(0, 0, 0) scale(1);
+}
+.karya-head {
+  width:100%; max-width:1360px; margin:0 auto;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.karya-head h2 { margin:0; font-size:clamp(24px,2.8vw,34px); letter-spacing:-.5px; }
+.karya-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.karya-nav-group { display:inline-flex; align-items:center; gap:8px; }
+.karya-nav-btn {
+  display:grid; place-items:center; width:38px; height:38px;
+  border-radius:50%; border:1px solid #d8d8d8; background:#ffffff; color:#171717;
+  transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.karya-nav-btn:hover { background:#171717; color:#ffffff; border-color:#171717; transform:scale(1.05); }
+.karya-nav-btn svg { width:17px; height:17px; }
 .detail-loading-note { color:var(--silver); font-size:12px; }
 
-/* Instagram Reels Video Cards in Karya Section */
-.detail-reels-grid {
-  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin-bottom:22px;
+.karya-viewport {
+  width:100%; max-width:1360px; margin:0 auto;
+  overflow:hidden;
 }
-.detail-reel-card {
-  position:relative; display:block; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
-  background:#121212; box-shadow:var(--shadow-medium);
+.karya-track {
+  display:flex; align-items:stretch; gap:18px;
+  width:max-content;
+  will-change:transform;
 }
-.detail-reel-card img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .4s ease; }
-.detail-reel-card:hover img { transform:scale(1.04); filter:brightness(.8); }
+.karya-card {
+  position:relative; flex:0 0 auto; width:clamp(300px, 30vw, 420px); aspect-ratio:4/3;
+  border:0; padding:0; border-radius:14px; overflow:hidden;
+  background:var(--mid); box-shadow:var(--shadow-medium); cursor:pointer;
+  opacity:.62;
+  filter:blur(6px);
+  transform:scale(.95);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1), filter .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+}
+.karya-card.is-in-view {
+  opacity:1;
+  filter:blur(0);
+  transform:scale(1);
+}
+.karya-card img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease, filter .35s ease; }
+.karya-photo-card:hover img { transform:scale(1.04); filter:brightness(.82); }
+.karya-reel-card:hover img { transform:scale(1.04); filter:brightness(.78); }
+
 .detail-reel-overlay {
   position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:18px;
   background:linear-gradient(180deg, rgba(14,14,14,.35) 0%, transparent 45%, rgba(14,14,14,.86) 100%);
@@ -353,7 +430,7 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 }
 .detail-reel-badge svg { width:13px; height:13px; }
 .detail-reel-bottom {
-  display:flex; align-items:flex-end; justify-content:space-between; gap:14px; color:#ffffff;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:14px; color:#ffffff; text-align:left;
 }
 .detail-reel-bottom strong { display:block; font-size:16px; line-height:1.25; }
 .detail-reel-bottom span { font-size:12px; color:rgba(255,255,255,.8); }
@@ -361,25 +438,41 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
   display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%;
   background:#ffffff; color:#171717; transition:transform .25s ease;
 }
-.detail-reel-card:hover .detail-reel-play { transform:scale(1.08); }
+.karya-reel-card:hover .detail-reel-play { transform:scale(1.08); }
 .detail-reel-play svg { width:18px; height:18px; margin-left:2px; }
-.detail-gallery-grid {
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;
-}
-.detail-gallery-card {
-  position:relative; border:0; padding:0; aspect-ratio:4/3; border-radius:10px;
-  overflow:hidden; background:var(--mid); cursor:pointer;
-}
-.detail-gallery-card img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease, filter .35s ease; }
-.detail-gallery-card:hover img { transform:scale(1.05); filter:brightness(.82); }
+
 .detail-gallery-zoom {
   position:absolute; right:12px; bottom:12px;
   display:grid; place-items:center; width:36px; height:36px; border-radius:50%;
   background:rgba(23,23,23,.86); color:#ffffff; opacity:0; transform:scale(.9);
   transition:opacity .25s ease, transform .25s ease;
 }
-.detail-gallery-card:hover .detail-gallery-zoom { opacity:1; transform:scale(1); }
+.karya-photo-card:hover .detail-gallery-zoom { opacity:1; transform:scale(1); }
 .detail-gallery-zoom svg { width:16px; height:16px; }
+
+.karya-progress-wrap {
+  width:100%; max-width:1360px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.karya-progress-bar {
+  position:relative; flex:1; height:3px; border-radius:9999px; background:#e5e5e5; overflow:hidden;
+}
+.karya-progress-fill {
+  display:block; width:100%; height:100%; background:#171717;
+  transform-origin:left center; transform:scaleX(0);
+  will-change:transform;
+}
+.karya-swipe-hint { color:var(--silver); font-size:11px; white-space:nowrap; }
+
+@media (prefers-reduced-motion:reduce) {
+  .karya-scroll-stage { min-height:auto; }
+  .karya-sticky-frame { position:static; height:auto; min-height:auto; }
+  .karya-viewport { overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; }
+  .karya-track { transform:none !important; }
+  .karya-card { scroll-snap-align:start; opacity:1; filter:none; transform:none; }
+  .motion-enabled .reveal-blur-card { opacity:1; filter:none; transform:none; }
+  .karya-progress-bar { display:none; }
+}
 
 /* 3. Price List Section */
 .detail-pricelist { padding:60px var(--gutter); background:#f7f7f7; border-top:1px solid #e8e8e8; content-visibility:auto; contain-intrinsic-size:auto 620px; }
@@ -466,13 +559,14 @@ main > section.hero-about-unified { overflow:visible; overflow-x:clip; }
 }
 .detail-pager-home:hover { background:#333333; }
 
-/* Scroll-Reveal Motion across ALL pages — never hides text from DOM/crawlers */
+/* Bidirectional Scroll-Reveal Motion across ALL pages — smooth in & out */
 .motion-enabled .reveal-item {
-  opacity:1;
-  transform:translate3d(0, 14px, 0);
-  transition:transform .65s cubic-bezier(.22,1,.36,1);
+  opacity:0.08;
+  transform:translate3d(0, 22px, 0);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
 }
 .motion-enabled .reveal-item.is-visible {
+  opacity:1;
   transform:translate3d(0, 0, 0);
 }
 .motion-enabled .reveal-item:nth-child(2) { transition-delay:60ms; }

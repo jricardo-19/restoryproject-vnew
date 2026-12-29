@@ -1,11 +1,12 @@
 import { PRODUCTS_DATA } from "../products";
-import projBimasena1 from "../../asset/project-img/BIMASENA1-1.jpg";
+import detailCover from "../../asset/yearbook-img/Cover 1.PNG";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[1];
 
 export const YEARBOOK_PRODUCT: ProductItem = {
   ...base,
+  cover: detailCover,
   subtitle:
     "Vendor yearbook dan buku tahunan sekolah Bandung & Cimahi berkonsep editorial dengan fotografi autentik.",
   overview:
@@ -28,23 +29,26 @@ export const YEARBOOK_PRODUCT: ProductItem = {
     { label: "Pilihan Jilid", value: "Hardcover Jahit Benang, Softcover Binding, atau Spiral" },
   ],
   loadImages: async () => {
-    const [b1, b2, s1, s2, sk1, sm1] = await Promise.all([
-      import("../../asset/project-img/BIMASENA1-2.jpg"),
-      import("../../asset/project-img/BIMASENA1-3.jpg"),
-      import("../../asset/project-img/SMAN5-2.jpg"),
-      import("../../asset/project-img/SMAN5-3.jpg"),
-      import("../../asset/project-img/SANGKURIANG1-1.jpg"),
-      import("../../asset/project-img/SMPN2-1.jpg"),
+    const [y1, y2, y3, y4, y5, y6, y7, y8] = await Promise.all([
+      import("../../asset/yearbook-img/1.JPG"),
+      import("../../asset/yearbook-img/2.JPG"),
+      import("../../asset/yearbook-img/1.PNG"),
+      import("../../asset/yearbook-img/1-2.PNG"),
+      import("../../asset/yearbook-img/5.PNG"),
+      import("../../asset/yearbook-img/About_RESTORY_PROJECT.jpg_f321d3a6.jpg"),
+      import("../../asset/yearbook-img/BUATKAN_DETAIL_ART_PAPPER_150_3077e5e3_2K.jpg"),
+      import("../../asset/yearbook-img/SEKARANG_PERLIHATKAN_KETEBELAN_BOOKLET_415b6fd2_2K.jpg"),
     ]);
     return [
-      base.cover,
-      projBimasena1,
-      b1.default,
-      b2.default,
-      s1.default,
-      s2.default,
-      sk1.default,
-      sm1.default,
+      detailCover,
+      y1.default,
+      y2.default,
+      y3.default,
+      y4.default,
+      y5.default,
+      y6.default,
+      y7.default,
+      y8.default,
     ];
   },
 };

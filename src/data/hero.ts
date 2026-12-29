@@ -1,4 +1,4 @@
-import heroMain from "../asset/beranda-img/REI05298.jpg";
+import heroMain from "../asset/dashboard-img/highlight-1.jpg";
 
 export const HERO_DATA = {
   titleLine1: "RESTORY",
@@ -7,9 +7,12 @@ export const HERO_DATA = {
   taglineLine2: "deserves to be retold.",
   archiveCaption: "RESTORY PROJECT",
   archiveSub: "DOCUMENTING MEMORIES",
-  locationNote: "BANDUNG - CIMAHI",
-  estYear: "EST. 2023",
+  locationNote: "BANDUNG — CIMAHI",
+  estYear: "EST. MMXXV",
   images: {
-    main: { src: heroMain, alt: "Restory Project dokumentasi sekolah" },
+    main: {
+      src: heroMain,
+      alt: "Highlight dokumentasi foto dan video angkatan di Bandung dan Cimahi oleh Restory Project",
+    },
   },
 };

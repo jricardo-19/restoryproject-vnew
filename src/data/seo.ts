@@ -12,9 +12,9 @@ export const ROUTE_SEO: RouteSeoMeta[] = [
   {
     path: "/",
     productId: null,
-    title: "Restory Project | Jasa Aftermovie, Yearbook, Foto Wisuda & Dokumentasi Event Bandung Cimahi",
+    title: "Restory Project | Vendor Dokumentasi Aftermovie, Yearbook, Wisuda & Event Bandung Cimahi",
     description:
-      "Restory Project adalah vendor jasa video aftermovie sekolah & kampus, yearbook booklet angkatan, foto wisuda outdoor & keluarga, serta dokumentasi event resmi di Bandung dan Cimahi.",
+      "Vendor dokumentasi Bandung & Cimahi untuk pembuatan video aftermovie sekolah dan kampus, yearbook atau booklet angkatan, foto wisuda, serta dokumentasi event resmi. Konsultasi gratis via WhatsApp.",
   },
   {
     path: "/jasa-aftermovie-bandung-cimahi",

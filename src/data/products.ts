@@ -1,7 +1,7 @@
-import aftermovieCover from "../asset/aftermovie-img/@Restory.prjct-143.jpg";
-import yearbookCover from "../asset/project-img/SMAN5-1.jpg";
-import wisudaCover from "../asset/wisuda-img/FIN01643.jpg";
-import eventCover from "../asset/beranda-img/drone-arial-sman5.jpg";
+import aftermovieCover from "../asset/product-cover/cover-aftermovie.jpg";
+import yearbookCover from "../asset/product-cover/cover-yearbook.jpg";
+import wisudaCover from "../asset/product-cover/cover-wisuda.jpg";
+import eventCover from "../asset/product-cover/cover-event.jpg";
 import type { ProductSummaryItem } from "../types";
 
 /** Data utama untuk 4 kartu Product di halaman utama (1 file untuk memudahkan pengaturan foto cover). */
@@ -13,9 +13,7 @@ export const PRODUCTS_DATA: ProductSummaryItem[] = [
     description:
       "Jasa video aftermovie sekolah dan kampus di Bandung & Cimahi untuk merangkum kebersamaan angkatan menjadi film pendek sinematik.",
     highlights: [
-      "Produksi Video Cinematic Angkatan",
-      "Sesi Foto Eksklusif Kelas & Angkatan",
-      "Storytelling, Audio & Color Grading",
+      
     ],
     cover: aftermovieCover,
   },
@@ -26,9 +24,7 @@ export const PRODUCTS_DATA: ProductSummaryItem[] = [
     description:
       "Vendor yearbook dan buku tahunan sekolah Bandung & Cimahi berkonsep editorial dari sesi pemotretan, layout, hingga cetak berkualitas.",
     highlights: [
-      "Konsep Foto Tema & Editorial",
-      "Desain Tata Letak Booklet Eksklusif",
-      "Arsip Digital & Cetak Berkualitas",
+      
     ],
     cover: yearbookCover,
   },
@@ -39,9 +35,7 @@ export const PRODUCTS_DATA: ProductSummaryItem[] = [
     description:
       "Jasa foto wisuda outdoor, kampus, dan keluarga di Bandung & Cimahi dengan tone daylight clean & elegan.",
     highlights: [
-      "Sesi Foto Wisuda Outdoor & Kampus",
-      "Potret Personal, Sahabat & Keluarga",
-      "Pengemasan Galeri Siap Unduh",
+      
     ],
     cover: wisudaCover,
   },
@@ -52,9 +46,7 @@ export const PRODUCTS_DATA: ProductSummaryItem[] = [
     description:
       "Jasa dokumentasi event, seminar, konser, dan kegiatan instansi resmi di Bandung & Cimahi dengan tim foto, video, dan drone.",
     highlights: [
-      "Liputan Foto & Video Multi-Angle",
-      "Dukungan Aerial Drone 4K",
-      "Tim Terkoordinasi untuk Skala Besar",
+      
     ],
     cover: eventCover,
   },

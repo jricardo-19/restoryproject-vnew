@@ -1,10 +1,12 @@
 import { PRODUCTS_DATA } from "../products";
+import detailCover from "../../asset/wisuda-img/COVER DEPAN .jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[2];
 
 export const WISUDA_PRODUCT: ProductItem = {
   ...base,
+  cover: detailCover,
   subtitle:
     "Jasa foto wisuda outdoor, kampus, dan keluarga di Bandung & Cimahi (Unjani, Polban, ITB, UPI, Telkom, dan sekolah).",
   overview:
@@ -90,11 +92,28 @@ export const WISUDA_PRODUCT: ProductItem = {
     ],
   },
   loadImages: async () => {
-    const [w2, w3, w4] = await Promise.all([
-      import("../../asset/wisuda-img/FIN05679.jpg"),
-      import("../../asset/wisuda-img/FIN05754.jpg"),
-      import("../../asset/wisuda-img/FIN05782.jpg"),
+    const [w1, w2, w3, w4, w5, w6, w7, w8, w9] = await Promise.all([
+      import("../../asset/wisuda-img/FIN01516.jpg"),
+      import("../../asset/wisuda-img/FIN01619.jpg"),
+      import("../../asset/wisuda-img/HADIAN_wisuda RS-2.jpg"),
+      import("../../asset/wisuda-img/HADIAN_wisuda RS-4.jpg"),
+      import("../../asset/wisuda-img/ITB_ARQ-33.jpg"),
+      import("../../asset/wisuda-img/ITB_ARQ-36.jpg"),
+      import("../../asset/wisuda-img/RS_Wisuda ariq moment-21.jpg"),
+      import("../../asset/wisuda-img/wisuda EBI_ RS-16.jpg"),
+      import("../../asset/wisuda-img/wisuda EBI_ RS-23.jpg"),
     ]);
-    return [base.cover, w2.default, w3.default, w4.default];
+    return [
+      detailCover,
+      w1.default,
+      w2.default,
+      w3.default,
+      w4.default,
+      w5.default,
+      w6.default,
+      w7.default,
+      w8.default,
+      w9.default,
+    ];
   },
 };

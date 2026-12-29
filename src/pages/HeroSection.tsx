@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import highlight1 from "../asset/dashboard-img/highlight-1.jpg";
 import { HERO_DATA } from "../data/hero";
 import { ABOUT_DATA } from "../data/about";
 import { INSTAGRAM_URL } from "../data/navigation";
@@ -10,30 +11,34 @@ interface SlideItem {
   alt: string;
 }
 
-const INITIAL_SLIDE: SlideItem = {
-  src: HERO_DATA.images.main.src,
-  alt: "Dokumentasi foto angkatan siswa SMA di Bandung dan Cimahi oleh Restory Project",
+const HIGHLIGHT_1: SlideItem = {
+  src: highlight1,
+  alt: "Highlight 1 dokumentasi foto dan video angkatan di Bandung dan Cimahi oleh Restory Project",
 };
 
-const loadExtraSlides = (): Promise<SlideItem[]> =>
+const loadExtraHighlights = (): Promise<SlideItem[]> =>
   Promise.all([
-    import("../asset/beranda-img/@Restory.prjct-144.jpg"),
-    import("../asset/beranda-img/drone-arial-sman5.jpg"),
-    import("../asset/beranda-img/SMK1-163.jpg"),
-    import("../asset/beranda-img/@Restory.prjct-149.jpg"),
-  ]).then(([s1, s2, s3, s4]) => [
-    { src: s1.default, alt: "Sesi foto kebersamaan aftermovie sekolah di Cimahi oleh Restory Project" },
-    { src: s2.default, alt: "Foto udara drone aerial dokumentasi angkatan SMAN 5 Cimahi oleh Restory Project" },
-    { src: s3.default, alt: "Dokumentasi acara perpisahan dan yearbook SMKN 1 Cimahi oleh Restory Project" },
-    { src: s4.default, alt: "Tim kreatif fotografi dan videografi Restory Project Bandung Cimahi" },
+    import("../asset/dashboard-img/highlight-2.jpg"),
+    import("../asset/dashboard-img/highlight-3.jpg"),
+    import("../asset/dashboard-img/highlight-4.jpg"),
+    import("../asset/dashboard-img/highlight-5.jpg"),
+    import("../asset/dashboard-img/highlight-6.jpg"),
+    import("../asset/dashboard-img/highlight-7.jpg"),
+  ]).then(([s2, s3, s4, s5, s6, s7]) => [
+    { src: s2.default, alt: "Highlight 2 dokumentasi aftermovie dan yearbook Bandung Cimahi oleh Restory Project" },
+    { src: s3.default, alt: "Highlight 3 dokumentasi kebersamaan angkatan sekolah oleh Restory Project" },
+    { src: s4.default, alt: "Highlight 4 liputan momen wisuda dan acara resmi oleh Restory Project" },
+    { src: s5.default, alt: "Highlight 5 dokumentasi kreatif siswa Bandung dan Cimahi oleh Restory Project" },
+    { src: s6.default, alt: "Highlight 6 fotografi dan videografi acara oleh Restory Project" },
+    { src: s7.default, alt: "Highlight 7 dokumentasi aerial dan event resmi Bandung Cimahi oleh Restory Project" },
   ]);
 
 /**
  * Halaman Beranda & About yang menyatu dalam satu kanvas full-screen.
- * Hanya slide pertama yang dimuat saat initial paint; slide berikutnya dimuat saat idle.
+ * Highlight 1 tampil langsung saat initial paint, lalu highlight 2–7 dimuat saat idle.
  */
 export function HeroSection() {
-  const [slides, setSlides] = useState<SlideItem[]>([INITIAL_SLIDE]);
+  const [slides, setSlides] = useState<SlideItem[]>([HIGHLIGHT_1]);
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
@@ -44,12 +49,13 @@ export function HeroSection() {
     let intervalId: number | undefined;
 
     const startSlideshow = () => {
-      loadExtraSlides()
+      loadExtraHighlights()
         .then((extra) => {
           if (cancelled) return;
-          setSlides([INITIAL_SLIDE, ...extra]);
-          intervalId = window.setInterval(() => {
-            setActiveSlide((prev) => (prev + 1) % (1 + extra.length));
+          const allSlides = [HIGHLIGHT_1, ...extra];
+          setSlides(allSlides);
+          intervalId = globalThis.setInterval(() => {
+            setActiveSlide((prev) => (prev + 1) % allSlides.length);
           }, 4500);
         })
         .catch(() => {
@@ -62,7 +68,7 @@ export function HeroSection() {
       return () => {
         cancelled = true;
         window.cancelIdleCallback(idleId);
-        if (intervalId) window.clearInterval(intervalId);
+        if (intervalId) globalThis.clearInterval(intervalId);
       };
     }
 
@@ -96,15 +102,24 @@ export function HeroSection() {
       {/* Bagian 1: Beranda (#home) */}
       <div className="unified-home" id="home">
         <div className="unified-home-inner">
-          <span className="hero-pill">
-            <span className="hero-pill-dot" aria-hidden="true" />
-            RESTORY PROJECT · BANDUNG — CIMAHI
-          </span>
-          <h1>Jasa Aftermovie, Yearbook, Foto Wisuda &amp; Dokumentasi Event Bandung Cimahi.</h1>
-          <p className="hero-tagline">
-            Setiap cerita layak diputar ulang. Restory Project mengemas momen sekolah, wisuda, dan acara resmi menjadi karya yang bisa kamu nikmati lagi.
+          {/* H1 semantik untuk Google (1 baris di atas slogan) */}
+          <h1 className="hero-subtitle reveal-item">
+            Vendor Dokumentasi Bandung &amp; Cimahi — Aftermovie, Yearbook, Foto Wisuda &amp; Event
+          </h1>
+
+          {/* Visual utama (paling besar) */}
+          <p className="hero-slogan">
+            Setiap cerita layak
+            <br />
+            diputar ulang.
           </p>
-          <div className="hero-actions">
+
+          {/* Kalimat pendukung singkat */}
+          <p className="hero-desc reveal-item">
+            Membantu sekolah, organisasi mahasiswa, keluarga, hingga instansi mengabadikan momen menjadi karya foto, video sinematik, dan buku kenangan yang siap dinikmati kembali.
+          </p>
+
+          <div className="hero-actions reveal-item">
             <a className="btn hero-btn-light" href="#product">
               Lihat Product <ArrowDown aria-hidden="true" />
             </a>
@@ -113,19 +128,11 @@ export function HeroSection() {
             </a>
           </div>
 
-          <div className="hero-bottom-bar">
+          <div className="hero-bottom-bar reveal-item">
             <a className="scroll-link" href="#about">
               <span className="scroll-icon"><ArrowDown aria-hidden="true" /></span>
               Kenali Restory Project
             </a>
-            <div className="hero-slide-dots" aria-hidden="true">
-              {slides.map((slide, index) => (
-                <span
-                  key={slide.src}
-                  className={`hero-slide-dot ${index === activeSlide ? "is-active" : ""}`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>

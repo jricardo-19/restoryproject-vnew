@@ -1,11 +1,12 @@
 import { PRODUCTS_DATA } from "../products";
-import projSmkn11 from "../../asset/project-img/SMKN1-1.jpg";
+import detailCover from "../../asset/event-img/COVER.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[3];
 
 export const EVENT_PRODUCT: ProductItem = {
   ...base,
+  cover: detailCover,
   subtitle:
     "Jasa dokumentasi terstruktur untuk acara instansi pemerintah, BUMN, bank, seminar, festival, dan konser di Bandung & Cimahi.",
   overview:
@@ -44,11 +45,26 @@ export const EVENT_PRODUCT: ProductItem = {
     },
   ],
   loadImages: async () => {
-    const [smk2, smk3, smp2] = await Promise.all([
-      import("../../asset/project-img/SMKN1-2.jpg"),
-      import("../../asset/project-img/SMKN1-3.jpg"),
-      import("../../asset/project-img/SMPN2-2.jpg"),
+    const [e1, e2, e3, e4, e5, e6, e7, e8] = await Promise.all([
+      import("../../asset/event-img/AIM03678.jpg"),
+      import("../../asset/event-img/AIM04211.jpg"),
+      import("../../asset/event-img/AIM04668.jpg"),
+      import("../../asset/event-img/AIM05025.jpg"),
+      import("../../asset/event-img/SMK1-293.jpg"),
+      import("../../asset/event-img/SMK1-312.jpg"),
+      import("../../asset/event-img/SMK1-365.jpg"),
+      import("../../asset/event-img/SMK1-410.jpg"),
     ]);
-    return [base.cover, projSmkn11, smk2.default, smk3.default, smp2.default];
+    return [
+      detailCover,
+      e1.default,
+      e2.default,
+      e3.default,
+      e4.default,
+      e5.default,
+      e6.default,
+      e7.default,
+      e8.default,
+    ];
   },
 };
