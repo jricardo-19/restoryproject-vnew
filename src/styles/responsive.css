@@ -16,12 +16,13 @@
   .karya-sticky-frame { position:static; height:auto; min-height:auto; padding:32px var(--gutter); gap:18px; }
   .karya-featured-grid { grid-template-columns:minmax(0, 1fr); }
   .karya-featured-grid.is-single { grid-template-columns:minmax(0, 1fr); }
-  .karya-featured-grid.is-single .karya-featured-card { width:100%; }
+  .karya-featured-grid.is-single .karya-featured-card { width:82vw; }
   .karya-featured-card { height:auto; }
   .karya-viewport { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:6px 0; scrollbar-width:none; }
   .karya-viewport::-webkit-scrollbar { display:none; }
   .karya-track { width:max-content; transform:none !important; gap:12px; }
   .karya-card { width:82vw; scroll-snap-align:start; scroll-snap-stop:always; opacity:1; transform:none; }
+  .karya-featured-card { width:82vw; }
   .karya-progress-bar { display:none; }
 }
 @media (max-width:760px) {

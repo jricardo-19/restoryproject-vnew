@@ -1,7 +1,16 @@
 import { PRODUCTS_DATA } from "../products";
-import reelCover1 from "../../asset/aftermovie-img/Restory.prjct-10.jpg";
-import reelCover2 from "../../asset/aftermovie-img/DJI_20260503153656_0077_D.jpg";
-import detailCover from "../../asset/aftermovie-img/COVER.jpg";
+import reelCover1 from "../../asset/aftermovie-img/cover-reels-sman5.jpg";
+import reelCover2 from "../../asset/aftermovie-img/cover-reels-sangkuriang.jpg";
+import galleryImage1 from "../../asset/aftermovie-img/aftermovie-1.jpg";
+import galleryImage2 from "../../asset/aftermovie-img/aftermovie-2.jpg";
+import galleryImage3 from "../../asset/aftermovie-img/aftermovie-3.jpg";
+import galleryImage4 from "../../asset/aftermovie-img/aftermovie-4.jpg";
+import galleryImage5 from "../../asset/aftermovie-img/aftermovie-5.jpg";
+import galleryImage6 from "../../asset/aftermovie-img/aftermovie-6.jpg";
+import galleryImage7 from "../../asset/aftermovie-img/aftermovie-7.jpg";
+import galleryImage8 from "../../asset/aftermovie-img/aftermovie-8.jpg";
+import galleryImage9 from "../../asset/aftermovie-img/aftermovie-9.jpg";
+import galleryImage10 from "../../asset/aftermovie-img/aftermovie-10.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[0];
@@ -11,7 +20,6 @@ const base = PRODUCTS_DATA[0];
 
 export const AFTER_MOVIE_PRODUCT: ProductItem = {
   ...base,
-  cover: detailCover,
   subtitle:
     "Film pendek dan dokumentasi foto angkatan di Bandung & Cimahi yang dirancang untuk diputar ulang bertahun-tahun kemudian.",
   overview:
@@ -181,27 +189,16 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
       "Revisi video maksimal 2 kali revisi minor.",
     ],
   },
-  loadImages: async () => {
-    const [a1, a2, a3, a4, a5, a6, a7, a8] = await Promise.all([
-      import("../../asset/aftermovie-img/Restory.prjct-27.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-52.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-86.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-95.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-115.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-124.jpg"),
-      import("../../asset/aftermovie-img/Restory.prjct-144.jpg"),
-      import("../../asset/aftermovie-img/REI05207.jpg"),
-    ]);
-    return [
-      detailCover,
-      a1.default,
-      a2.default,
-      a3.default,
-      a4.default,
-      a5.default,
-      a6.default,
-      a7.default,
-      a8.default,
-    ];
-  },
+  loadImages: async () => [
+    galleryImage1,
+    galleryImage2,
+    galleryImage3,
+    galleryImage4,
+    galleryImage5,
+    galleryImage6,
+    galleryImage7,
+    galleryImage8,
+    galleryImage9,
+    galleryImage10,
+  ],
 };

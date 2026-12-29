@@ -1,5 +1,13 @@
 import { PRODUCTS_DATA } from "../products";
-import detailCover from "../../asset/yearbook-img/Cover 1.PNG";
+import detailCover from "../../asset/yearbook-img/yearbook-4.jpg";
+import galleryImage1 from "../../asset/yearbook-img/yearbook-1.jpg";
+import galleryImage2 from "../../asset/yearbook-img/yearbook-2.jpg";
+import galleryImage3 from "../../asset/yearbook-img/yearbook-3.jpg";
+import galleryImage5 from "../../asset/yearbook-img/yearbook-5.jpg";
+import galleryImage6 from "../../asset/yearbook-img/yearbook-6.jpg";
+import galleryImage7 from "../../asset/yearbook-img/yearbook-7.jpg";
+import galleryImage8 from "../../asset/yearbook-img/yearbook-8.jpg";
+import galleryImage9 from "../../asset/yearbook-img/yearbook-9.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[1];
@@ -28,27 +36,15 @@ export const YEARBOOK_PRODUCT: ProductItem = {
     { label: "Laminasi Cover", value: "Doff (Matte), Glossy, atau Spot UV" },
     { label: "Pilihan Jilid", value: "Hardcover Jahit Benang, Softcover Binding, atau Spiral" },
   ],
-  loadImages: async () => {
-    const [y1, y2, y3, y4, y5, y6, y7, y8] = await Promise.all([
-      import("../../asset/yearbook-img/1.JPG"),
-      import("../../asset/yearbook-img/2.JPG"),
-      import("../../asset/yearbook-img/1.PNG"),
-      import("../../asset/yearbook-img/1-2.PNG"),
-      import("../../asset/yearbook-img/5.PNG"),
-      import("../../asset/yearbook-img/About_RESTORY_PROJECT.jpg_f321d3a6.jpg"),
-      import("../../asset/yearbook-img/BUATKAN_DETAIL_ART_PAPPER_150_3077e5e3_2K.jpg"),
-      import("../../asset/yearbook-img/SEKARANG_PERLIHATKAN_KETEBELAN_BOOKLET_415b6fd2_2K.jpg"),
-    ]);
-    return [
-      detailCover,
-      y1.default,
-      y2.default,
-      y3.default,
-      y4.default,
-      y5.default,
-      y6.default,
-      y7.default,
-      y8.default,
-    ];
-  },
+  loadImages: async () => [
+    galleryImage1,
+    galleryImage2,
+    galleryImage3,
+    detailCover,
+    galleryImage5,
+    galleryImage6,
+    galleryImage7,
+    galleryImage8,
+    galleryImage9,
+  ],
 };

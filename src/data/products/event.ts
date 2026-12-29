@@ -1,5 +1,17 @@
 import { PRODUCTS_DATA } from "../products";
-import detailCover from "../../asset/event-img/COVER.jpg";
+import detailCover from "../../asset/event-img/cover-depan.jpg";
+import youtubeCover from "../../asset/event-img/cover-youtube.jpg";
+import galleryImage1 from "../../asset/event-img/event-1.jpg";
+import galleryImage2 from "../../asset/event-img/event-2.jpg";
+import galleryImage3 from "../../asset/event-img/event-3.jpg";
+import galleryImage4 from "../../asset/event-img/event-4.jpg";
+import galleryImage5 from "../../asset/event-img/event-5.jpg";
+import galleryImage6 from "../../asset/event-img/event-6.jpg";
+import galleryImage7 from "../../asset/event-img/event-7.jpg";
+import galleryImage8 from "../../asset/event-img/event-8.jpg";
+import galleryImage9 from "../../asset/event-img/event-9.jpg";
+import galleryImage10 from "../../asset/event-img/event-10.jpg";
+import galleryImage11 from "../../asset/event-img/event-11.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[3];
@@ -27,7 +39,7 @@ export const EVENT_PRODUCT: ProductItem = {
       title: "Dokumentasi Event Restory Project",
       label: "Tonton video lengkap di YouTube",
       url: "https://youtu.be/TijtbLOSLLk?si=Vd8GPuXirDwj7p65",
-      cover: detailCover,
+      cover: youtubeCover,
       platform: "YouTube",
     },
   ],
@@ -53,27 +65,17 @@ export const EVENT_PRODUCT: ProductItem = {
       detail: "Dokumentasi acara besar sekolah, pentas seni, dan kegiatan angkatan.",
     },
   ],
-  loadImages: async () => {
-    const [e1, e2, e3, e4, e5, e6, e7, e8] = await Promise.all([
-      import("../../asset/event-img/AIM03678.jpg"),
-      import("../../asset/event-img/AIM04211.jpg"),
-      import("../../asset/event-img/AIM04668.jpg"),
-      import("../../asset/event-img/AIM05025.jpg"),
-      import("../../asset/event-img/SMK1-293.jpg"),
-      import("../../asset/event-img/SMK1-312.jpg"),
-      import("../../asset/event-img/SMK1-365.jpg"),
-      import("../../asset/event-img/SMK1-410.jpg"),
-    ]);
-    return [
-      detailCover,
-      e1.default,
-      e2.default,
-      e3.default,
-      e4.default,
-      e5.default,
-      e6.default,
-      e7.default,
-      e8.default,
-    ];
-  },
+  loadImages: async () => [
+    galleryImage1,
+    galleryImage2,
+    galleryImage3,
+    galleryImage4,
+    galleryImage5,
+    galleryImage6,
+    galleryImage7,
+    galleryImage8,
+    galleryImage9,
+    galleryImage10,
+    galleryImage11,
+  ],
 };

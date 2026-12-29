@@ -1,5 +1,17 @@
 import { PRODUCTS_DATA } from "../products";
-import detailCover from "../../asset/wisuda-img/COVER DEPAN .jpg";
+import detailCover from "../../asset/wisuda-img/wisuda-1.jpg";
+import galleryImage2 from "../../asset/wisuda-img/wisuda-2.jpg";
+import galleryImage3 from "../../asset/wisuda-img/wisuda-3.jpg";
+import galleryImage4 from "../../asset/wisuda-img/wisuda-4.jpg";
+import galleryImage5 from "../../asset/wisuda-img/wisuda-5.jpg";
+import galleryImage6 from "../../asset/wisuda-img/wisuda-6.jpg";
+import galleryImage7 from "../../asset/wisuda-img/wisuda-7.jpg";
+import galleryImage8 from "../../asset/wisuda-img/wisuda-8.jpg";
+import galleryImage9 from "../../asset/wisuda-img/wisuda-9.jpg";
+import galleryImage10 from "../../asset/wisuda-img/wisuda-10.jpg";
+import galleryImage11 from "../../asset/wisuda-img/wisuda-11.jpg";
+import galleryImage12 from "../../asset/wisuda-img/wisuda-12.jpg";
+import galleryImage13 from "../../asset/wisuda-img/wisuda-13.jpg";
 import type { ProductItem } from "../../types";
 
 const base = PRODUCTS_DATA[2];
@@ -91,29 +103,19 @@ export const WISUDA_PRODUCT: ProductItem = {
       "Hasil foto dikirim via Google Drive (± 3–7 hari kerja)",
     ],
   },
-  loadImages: async () => {
-    const [w1, w2, w3, w4, w5, w6, w7, w8, w9] = await Promise.all([
-      import("../../asset/wisuda-img/FIN01516.jpg"),
-      import("../../asset/wisuda-img/FIN01619.jpg"),
-      import("../../asset/wisuda-img/HADIAN_wisuda RS-2.jpg"),
-      import("../../asset/wisuda-img/HADIAN_wisuda RS-4.jpg"),
-      import("../../asset/wisuda-img/ITB_ARQ-33.jpg"),
-      import("../../asset/wisuda-img/ITB_ARQ-36.jpg"),
-      import("../../asset/wisuda-img/RS_Wisuda ariq moment-21.jpg"),
-      import("../../asset/wisuda-img/wisuda EBI_ RS-16.jpg"),
-      import("../../asset/wisuda-img/wisuda EBI_ RS-23.jpg"),
-    ]);
-    return [
-      detailCover,
-      w1.default,
-      w2.default,
-      w3.default,
-      w4.default,
-      w5.default,
-      w6.default,
-      w7.default,
-      w8.default,
-      w9.default,
-    ];
-  },
+  loadImages: async () => [
+    detailCover,
+    galleryImage2,
+    galleryImage3,
+    galleryImage4,
+    galleryImage5,
+    galleryImage6,
+    galleryImage7,
+    galleryImage8,
+    galleryImage9,
+    galleryImage10,
+    galleryImage11,
+    galleryImage12,
+    galleryImage13,
+  ],
 };

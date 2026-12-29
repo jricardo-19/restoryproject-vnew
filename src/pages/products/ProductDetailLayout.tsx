@@ -88,6 +88,7 @@ export function ProductDetailLayout({
 
     const resetTrack = () => {
       currentTranslateX = 0;
+      if (stageRef.current) stageRef.current.style.removeProperty("height");
       if (trackRef.current) trackRef.current.style.transform = "";
       if (progressRef.current) progressRef.current.style.transform = "scaleX(0)";
       viewportRef.current
@@ -113,8 +114,15 @@ export function ProductDetailLayout({
 
       // Batch DOM reads
       const stageRect = stage.getBoundingClientRect();
-      const maxScroll = Math.max(1, stage.offsetHeight - frame.offsetHeight);
       const maxTranslate = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const requiredStageHeight = Math.max(
+        window.innerHeight * 3,
+        maxTranslate + frame.offsetHeight,
+      );
+      if (Math.abs(stage.offsetHeight - requiredStageHeight) > 1) {
+        stage.style.height = `${requiredStageHeight}px`;
+      }
+      const maxScroll = Math.max(1, stage.offsetHeight - frame.offsetHeight);
 
       const stickyTop = 68;
       const rawProgress = (stickyTop - stageRect.top) / maxScroll;
@@ -303,7 +311,6 @@ export function ProductDetailLayout({
                   alt={`Thumbnail ${video.title}`}
                   width={1280}
                   height={720}
-                  eager
                 />
                 <span className="karya-featured-overlay" aria-hidden="true">
                   <span className="karya-featured-badge">
@@ -337,7 +344,6 @@ export function ProductDetailLayout({
                       alt={`Portofolio ${product.title} ${index + 1} Bandung Cimahi`}
                       width={800}
                       height={600}
-                      eager
                     />
                     <span className="detail-gallery-zoom" aria-hidden="true">
                       <ZoomIn />
