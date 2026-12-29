@@ -70,15 +70,15 @@ export function ContactSection() {
               <span className="contact-channel-meta">
                 <small>{CONTACT_DATA.locationLabel}</small>
                 <strong>{CONTACT_DATA.locationValue}</strong>
-                <span className="contact-nap-sub">{STUDIO_ADDRESS}</span>
+                
               </span>
               <ArrowUpRight className="contact-channel-arrow" aria-hidden="true" />
             </a>
           </div>
 
           <div className="contact-nap-meta">
-            <span><Mail aria-hidden="true" /> {STUDIO_EMAIL}</span>
-            <span><Clock aria-hidden="true" /> {STUDIO_HOURS}</span>
+        
+           
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from "react";
 import { Header } from "./components/layout/Header";
 import { HeroSection } from "./pages/HeroSection";
 import { getPathByProductId, getSeoByPath, SITE_URL } from "./data/seo";
@@ -51,7 +51,9 @@ export default function App() {
     updateHeadMetadata(window.location.pathname);
 
     const onPopState = () => {
-      setCurrentProductId(getSeoByPath(window.location.pathname).productId);
+      startTransition(() => {
+        setCurrentProductId(getSeoByPath(window.location.pathname).productId);
+      });
       updateHeadMetadata(window.location.pathname);
     };
 
@@ -64,7 +66,9 @@ export default function App() {
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, "", targetPath);
     }
-    setCurrentProductId(productId);
+    startTransition(() => {
+      setCurrentProductId(productId);
+    });
     updateHeadMetadata(targetPath);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -73,7 +77,9 @@ export default function App() {
     const targetUrl = targetHash && targetHash !== "#home" ? `/${targetHash}` : "/";
     if (window.location.pathname !== "/") {
       window.history.pushState(null, "", targetUrl);
-      setCurrentProductId(null);
+      startTransition(() => {
+        setCurrentProductId(null);
+      });
       updateHeadMetadata("/");
     }
     window.requestAnimationFrame(() => {
@@ -158,28 +164,24 @@ export default function App() {
             {currentProductId === "after-movie" && (
               <AfterMoviePage
                 onNavigateHome={navigateToHome}
-                onSelectProduct={navigateToProduct}
                 onOpenGallery={openLightbox}
               />
             )}
             {currentProductId === "yearbook" && (
               <YearbookPage
                 onNavigateHome={navigateToHome}
-                onSelectProduct={navigateToProduct}
                 onOpenGallery={openLightbox}
               />
             )}
             {currentProductId === "wisuda" && (
               <WisudaPage
                 onNavigateHome={navigateToHome}
-                onSelectProduct={navigateToProduct}
                 onOpenGallery={openLightbox}
               />
             )}
             {currentProductId === "event" && (
               <EventPage
                 onNavigateHome={navigateToHome}
-                onSelectProduct={navigateToProduct}
                 onOpenGallery={openLightbox}
               />
             )}

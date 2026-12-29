@@ -4,11 +4,12 @@ export interface NavLinkItem {
   active?: boolean;
 }
 
-export interface InstagramReelItem {
+export interface FeaturedVideoItem {
   title: string;
   label: string;
   url: string;
   cover: string;
+  platform: "Instagram Reels" | "YouTube";
 }
 
 export interface PriceListColumn {
@@ -58,7 +59,7 @@ export interface ProductItem extends ProductSummaryItem {
   overview: string;
   idealFor: string[];
   deliverables: string[];
-  instagramReels?: InstagramReelItem[];
+  featuredVideos?: FeaturedVideoItem[];
   priceList?: ProductPriceList;
   printSpecs?: PrintSpecItem[];
   clientCases?: ClientCaseItem[];

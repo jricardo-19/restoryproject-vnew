@@ -8,7 +8,7 @@ export const WISUDA_PRODUCT: ProductItem = {
   ...base,
   cover: detailCover,
   subtitle:
-    "Jasa foto wisuda outdoor, kampus, dan keluarga di Bandung & Cimahi (Unjani, Polban, ITB, UPI, Telkom, dan sekolah).",
+    "Jasa foto wisuda outdoor, kampus, dan keluarga di Bandung & Cimahi.",
   overview:
     "Momen wisuda hanya terjadi sekali untuk setiap jenjang pendidikan. Kami melayani sesi foto wisuda personal, sahabat, hingga keluarga di area kampus atau hotel pilihan Anda dengan tone daylight yang bersih, natural, dan elegan.",
   idealFor: [
@@ -27,8 +27,8 @@ export const WISUDA_PRODUCT: ProductItem = {
     packages: [
       {
         title: "Graduation Basic",
-        originalPrice: "Harga Normal: Rp400.000",
-        price: "Rp350.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [
@@ -45,8 +45,8 @@ export const WISUDA_PRODUCT: ProductItem = {
       },
       {
         title: "Graduation Plus",
-        originalPrice: "Harga Normal: Rp500.000",
-        price: "Rp400.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [
@@ -63,8 +63,8 @@ export const WISUDA_PRODUCT: ProductItem = {
       },
       {
         title: "Graduation Complete",
-        originalPrice: "Harga Normal: Rp700.000",
-        price: "Rp500.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [

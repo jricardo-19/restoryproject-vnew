@@ -9,18 +9,24 @@
   .kolab-content { grid-template-columns:1fr; gap:28px; }
   .detail-hero-grid { grid-template-columns:1fr; }
   .pricelist-grid { grid-template-columns:1fr; }
-  /* Mobile & Tablet (< 1024px): natural horizontal swipe instead of sticky vertical scroll */
+}
+/* Mobile & Tablet (< 1024px): natural horizontal swipe instead of sticky vertical scroll */
+@media (max-width:1023.98px) {
   .karya-scroll-stage { min-height:auto; }
-  .karya-sticky-frame { position:static; height:auto; min-height:auto; padding:32px var(--gutter); }
-  .karya-stack-card { padding:20px 16px; border-radius:16px; gap:16px; }
-  .karya-viewport { overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:6px; scrollbar-width:none; }
+  .karya-sticky-frame { position:static; height:auto; min-height:auto; padding:32px var(--gutter); gap:18px; }
+  .karya-featured-grid { grid-template-columns:minmax(0, 1fr); }
+  .karya-featured-grid.is-single { grid-template-columns:minmax(0, 1fr); }
+  .karya-featured-grid.is-single .karya-featured-card { width:100%; }
+  .karya-featured-card { height:auto; }
+  .karya-viewport { overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:6px 0; scrollbar-width:none; }
   .karya-viewport::-webkit-scrollbar { display:none; }
-  .karya-track { transform:none !important; gap:12px; }
-  .karya-card { width:82vw; max-width:380px; scroll-snap-align:start; }
+  .karya-track { width:max-content; transform:none !important; gap:12px; }
+  .karya-card { width:82vw; scroll-snap-align:start; scroll-snap-stop:always; opacity:1; transform:none; }
   .karya-progress-bar { display:none; }
 }
 @media (max-width:760px) {
   html { scroll-padding-top:70px; }
+  .detail-pricelist { scroll-margin-top:70px; }
   .header { height:64px; grid-template-columns:1fr auto; gap:10px; }
   .logo-img { height:34px; }
   .mobile-menu { display:grid; }
@@ -55,8 +61,6 @@
   .detail-specs-inner,
   .print-specs-grid,
   .client-cases-grid { grid-template-columns:1fr; }
-  .detail-pager-inner { grid-template-columns:1fr; }
-  .detail-pager-home { justify-self:center; }
   .footer-inner { grid-template-columns:1fr 1fr; padding:18px 16px; }
   .footer-motto { justify-content:flex-start; grid-column:1/-1; grid-row:2; }
   .footer-inner small { font-size:9px; }

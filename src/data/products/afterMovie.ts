@@ -27,18 +27,20 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
     "Up to 150 Foto Teredit Resolusi Tinggi",
     "Arsip Google Drive Siap Unduh untuk Seluruh Angkatan",
   ],
-  instagramReels: [
+  featuredVideos: [
     {
-      title: "After Movie — Highlight Angkatan",
-      label: "Tonton Reel di Instagram",
-      url: "https://www.instagram.com/reel/DZmx8jBSN6N/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      title: "After Movie — SMAN 5 Cimahi",
+      label: "Tonton Reel SMAN 5 Cimahi di Instagram",
+      url: "https://www.instagram.com/reel/DZmx8jBSN6N/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D",
       cover: reelCover1,
+      platform: "Instagram Reels",
     },
     {
-      title: "Graduation Documentation — Class Story",
-      label: "Tonton Reel di Instagram",
-      url: "https://www.instagram.com/reel/DZHBR1MTnUH/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      title: "After Movie — SMK Sangkuriang 1 Cimahi",
+      label: "Tonton Reel SMK Sangkuriang 1 Cimahi di Instagram",
+      url: "https://www.instagram.com/reel/DZHBR1MTnUH/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA%3D%3D&avpt=MzRlODBiNWFlZA%3D%3D",
       cover: reelCover2,
+      platform: "Instagram Reels",
     },
   ],
   priceList: {
@@ -48,8 +50,8 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
         area: "AREA CIMAHI - BANDUNG",
         title: "After Movie Basic",
         subtitle: "PHOTO + VIDEO",
-        originalPrice: "Rp7.500.000",
-        price: "Rp7.000.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [
@@ -69,7 +71,7 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
           },
           {
             items: [
-              "Up to 150 Photo Edited",
+              "Up to 250 Photo Edited",
               "Photographer",
               "Grade A+ Gear",
               "Editing",
@@ -88,8 +90,8 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
         area: "AREA CIMAHI - BANDUNG",
         title: "After Movie Aerial",
         subtitle: "PHOTO + VIDEO + DRONE AERIAL",
-        originalPrice: "Rp9.000.000",
-        price: "Rp8.500.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [
@@ -110,7 +112,7 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
           },
           {
             items: [
-              "Up to 150 Photo Edited",
+              "Up to 250 Photo Edited",
               "Photographer",
               "Grade A+ Gear",
               "Editing",
@@ -129,8 +131,8 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
         area: "AREA CIMAHI - BANDUNG",
         title: "After Movie Complete",
         subtitle: "PHOTO + VIDEO + DRONE AERIAL + FPV",
-        originalPrice: "Rp10.000.000",
-        price: "Rp9.500.000",
+        originalPrice: "",
+        price: "",
         columns: [
           {
             items: [
@@ -152,7 +154,7 @@ export const AFTER_MOVIE_PRODUCT: ProductItem = {
           },
           {
             items: [
-              "Up to 150 Photo Edited",
+              "Up to 300 Photo Edited",
               "Photographer",
               "Grade A+ Gear",
               "Editing",

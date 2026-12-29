@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Play,
   ZoomIn,
+  Youtube,
 } from "lucide-react";
 import { PRODUCTS_DATA } from "../../data/products";
 import { buildWhatsAppUrl, INSTAGRAM_URL, PHONE_DISPLAY } from "../../data/navigation";
@@ -18,7 +19,6 @@ import type { ProductItem } from "../../types";
 
 export interface ProductPageProps {
   onNavigateHome: (hash?: string) => void;
-  onSelectProduct: (productId: string) => void;
   onOpenGallery: (images: string[], index?: number) => void;
 }
 
@@ -38,13 +38,10 @@ interface ProductDetailLayoutProps extends ProductPageProps {
 export function ProductDetailLayout({
   product,
   onNavigateHome,
-  onSelectProduct,
   onOpenGallery,
 }: ProductDetailLayoutProps) {
   const currentIndex = PRODUCTS_DATA.findIndex((item) => item.id === product.id);
   const safeIndex = currentIndex >= 0 ? currentIndex : 0;
-  const prevProduct = PRODUCTS_DATA[(safeIndex - 1 + PRODUCTS_DATA.length) % PRODUCTS_DATA.length];
-  const nextProduct = PRODUCTS_DATA[(safeIndex + 1) % PRODUCTS_DATA.length];
 
   const [gallery, setGallery] = useState<string[]>(() => (product.cover ? [product.cover] : []));
   const [loadingGallery, setLoadingGallery] = useState(true);
@@ -81,21 +78,29 @@ export function ProductDetailLayout({
     };
   }, [product]);
 
-  // Desktop (>= 1024px): Scroll-linked horizontal card track inside sticky frame
+  // Desktop (>= 1024px): Damped scroll-linked horizontal photo track.
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const isDesktopQuery = window.matchMedia("(min-width: 1024px)");
 
     let rafId = 0;
+    let currentTranslateX = 0;
 
     const resetTrack = () => {
+      currentTranslateX = 0;
       if (trackRef.current) trackRef.current.style.transform = "";
       if (progressRef.current) progressRef.current.style.transform = "scaleX(0)";
+      viewportRef.current
+        ?.querySelectorAll<HTMLElement>(".karya-card")
+        .forEach((card) => {
+          card.style.removeProperty("--karya-opacity");
+          card.style.removeProperty("--karya-scale");
+        });
     };
 
     const updateHorizontalTrack = () => {
       rafId = 0;
-      if (prefersReduced || !isDesktopQuery.matches) {
+      if (reducedMotionQuery.matches || !isDesktopQuery.matches) {
         resetTrack();
         return;
       }
@@ -114,12 +119,32 @@ export function ProductDetailLayout({
       const stickyTop = 68;
       const rawProgress = (stickyTop - stageRect.top) / maxScroll;
       const progress = Math.min(1, Math.max(0, rawProgress));
-      const translateX = progress * maxTranslate;
+      const targetTranslateX = progress * maxTranslate;
+      currentTranslateX += (targetTranslateX - currentTranslateX) * 0.16;
+      if (Math.abs(targetTranslateX - currentTranslateX) < 0.2) {
+        currentTranslateX = targetTranslateX;
+      }
 
       // Batch DOM writes (GPU-only)
-      track.style.transform = `translate3d(-${translateX.toFixed(2)}px, 0, 0)`;
+      track.style.transform = `translate3d(-${currentTranslateX.toFixed(2)}px, 0, 0)`;
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+        const visualProgress = maxTranslate > 0 ? currentTranslateX / maxTranslate : 0;
+        progressRef.current.style.transform = `scaleX(${visualProgress.toFixed(4)})`;
+      }
+
+      const viewportRect = viewport.getBoundingClientRect();
+      const viewportCenter = viewportRect.left + viewportRect.width / 2;
+      const revealRange = Math.max(1, viewportRect.width / 2);
+      track.querySelectorAll<HTMLElement>(".karya-card").forEach((card) => {
+        const cardRect = card.getBoundingClientRect();
+        const distance = Math.abs(cardRect.left + cardRect.width / 2 - viewportCenter);
+        const reveal = Math.max(0, 1 - distance / revealRange);
+        card.style.setProperty("--karya-opacity", (0.4 + reveal * 0.6).toFixed(3));
+        card.style.setProperty("--karya-scale", (0.9 + reveal * 0.1).toFixed(3));
+      });
+
+      if (Math.abs(targetTranslateX - currentTranslateX) >= 0.2) {
+        rafId = window.requestAnimationFrame(updateHorizontalTrack);
       }
     };
 
@@ -132,42 +157,14 @@ export function ProductDetailLayout({
     updateHorizontalTrack();
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
+    reducedMotionQuery.addEventListener("change", onScrollOrResize);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      reducedMotionQuery.removeEventListener("change", onScrollOrResize);
     };
-  }, [gallery.length, product.id]);
-
-  // Motion Blur to Reveal: setiap card di dalam horizontal viewport otomatis tajam saat masuk area pandang
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || !("IntersectionObserver" in window)) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cards = viewport.querySelectorAll<HTMLElement>(".karya-card");
-
-    if (prefersReduced) {
-      cards.forEach((card) => card.classList.add("is-in-view"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in-view");
-          } else {
-            entry.target.classList.remove("is-in-view");
-          }
-        });
-      },
-      { root: viewport, threshold: 0.2 }
-    );
-
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
   }, [gallery.length, product.id]);
 
   const stepKarya = (direction: -1 | 1) => {
@@ -253,111 +250,108 @@ export function ProductDetailLayout({
         </div>
       </section>
 
-      {/* 2. HASIL KARYA KAMI — Card Stack + Horizontal Scroll + Motion Blur to Reveal */}
+      {/* 2. HASIL KARYA KAMI — Scroll-linked photo track */}
       <section className="detail-karya-section" id="karya">
+        <div className="karya-head">
+          <div>
+            <span className="eyebrow">KARYA &amp; THE RESULT</span>
+            <h2>Hasil Karya Kami</h2>
+          </div>
+
+          <div className="karya-controls">
+            {loadingGallery && <span className="detail-loading-note">Memuat galeri…</span>}
+            <div className="karya-nav-group" role="group" aria-label="Navigasi galeri karya">
+              <button
+                type="button"
+                className="karya-nav-btn"
+                onClick={() => stepKarya(-1)}
+                aria-label="Geser galeri ke kiri"
+              >
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="karya-nav-btn"
+                onClick={() => stepKarya(1)}
+                aria-label="Geser galeri ke kanan"
+              >
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
+            <a className="view-all" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Instagram @restory.prjct <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {product.featuredVideos && product.featuredVideos.length > 0 && (
+          <div
+            className={`karya-featured-grid${product.featuredVideos.length === 1 ? " is-single" : ""}`}
+            aria-label="Video unggulan"
+          >
+            {product.featuredVideos.map((video) => (
+              <a
+                key={video.url}
+                className="karya-featured-card"
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${video.label}: ${video.title}`}
+              >
+                <LazyImage
+                  src={video.cover}
+                  alt={`Thumbnail ${video.title}`}
+                  width={1280}
+                  height={720}
+                  eager
+                />
+                <span className="karya-featured-overlay" aria-hidden="true">
+                  <span className="karya-featured-badge">
+                    {video.platform === "YouTube" ? <Youtube /> : <Instagram />}
+                    {video.platform}
+                  </span>
+                  <span className="karya-featured-play">
+                    <Play fill="currentColor" />
+                  </span>
+                  <strong>{video.title}</strong>
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+
         <div className="karya-scroll-stage" ref={stageRef}>
           <div className="karya-sticky-frame" ref={frameRef}>
-            <div className="karya-stack-shell">
-              <div className="karya-stack-layer karya-stack-layer-back" aria-hidden="true" />
-              <div className="karya-stack-layer karya-stack-layer-mid" aria-hidden="true" />
-
-              <div className="karya-stack-card reveal-blur-card reveal-item">
-                <div className="karya-head">
-                  <div>
-                    <span className="eyebrow">KARYA &amp; THE RESULT</span>
-                    <h2>Hasil Karya Kami</h2>
-                  </div>
-
-                  <div className="karya-controls">
-                    {loadingGallery && <span className="detail-loading-note">Memuat galeri…</span>}
-                    <div className="karya-nav-group" role="group" aria-label="Navigasi galeri karya">
-                      <button
-                        type="button"
-                        className="karya-nav-btn"
-                        onClick={() => stepKarya(-1)}
-                        aria-label="Geser galeri ke kiri"
-                      >
-                        <ChevronLeft aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        className="karya-nav-btn"
-                        onClick={() => stepKarya(1)}
-                        aria-label="Geser galeri ke kanan"
-                      >
-                        <ChevronRight aria-hidden="true" />
-                      </button>
-                    </div>
-                    <a className="view-all" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                      Instagram @restory.prjct <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="karya-viewport" ref={viewportRef}>
-                  <div className="karya-track" ref={trackRef}>
-                    {product.instagramReels?.map((reel) => (
-                      <a
-                        key={reel.url}
-                        href={reel.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="karya-card karya-reel-card"
-                      >
-                        <LazyImage
-                          src={reel.cover}
-                          alt={`${reel.title} — Restory Project`}
-                          width={800}
-                          height={600}
-                          eager
-                        />
-                        <div className="detail-reel-overlay">
-                          <span className="detail-reel-badge">
-                            <Instagram aria-hidden="true" /> INSTAGRAM REELS
-                          </span>
-                          <div className="detail-reel-bottom">
-                            <div>
-                              <strong>{reel.title}</strong>
-                              <span>{reel.label}</span>
-                            </div>
-                            <span className="detail-reel-play" aria-hidden="true">
-                              <Play fill="currentColor" />
-                            </span>
-                          </div>
-                        </div>
-                      </a>
-                    ))}
-
-                    {gallery.map((src, index) => (
-                      <button
-                        type="button"
-                        key={`${product.id}-karya-${index}`}
-                        className="karya-card karya-photo-card"
-                        onClick={() => onOpenGallery(gallery, index)}
-                        aria-label={`Perbesar foto ${index + 1} untuk ${product.title}`}
-                      >
-                        <LazyImage
-                          src={src}
-                          alt={`Portofolio ${product.title} ${index + 1} Bandung Cimahi`}
-                          width={800}
-                          height={600}
-                          eager
-                        />
-                        <span className="detail-gallery-zoom" aria-hidden="true">
-                          <ZoomIn />
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="karya-progress-wrap" aria-hidden="true">
-                  <div className="karya-progress-bar">
-                    <span className="karya-progress-fill" ref={progressRef} />
-                  </div>
-                  <span className="karya-swipe-hint">Geser atau scroll untuk melihat karya lainnya</span>
-                </div>
+            <div className="karya-viewport" ref={viewportRef}>
+              <div className="karya-track" ref={trackRef}>
+                {gallery.map((src, index) => (
+                  <button
+                    type="button"
+                    key={`${product.id}-karya-${index}`}
+                    className="karya-card karya-photo-card"
+                    onClick={() => onOpenGallery(gallery, index)}
+                    aria-label={`Perbesar foto ${index + 1} untuk ${product.title}`}
+                  >
+                    <LazyImage
+                      src={src}
+                      alt={`Portofolio ${product.title} ${index + 1} Bandung Cimahi`}
+                      width={800}
+                      height={600}
+                      eager
+                    />
+                    <span className="detail-gallery-zoom" aria-hidden="true">
+                      <ZoomIn />
+                    </span>
+                  </button>
+                ))}
               </div>
+            </div>
+
+            <div className="karya-progress-wrap" aria-hidden="true">
+              <div className="karya-progress-bar">
+                <span className="karya-progress-fill" ref={progressRef} />
+              </div>
+              <span className="karya-swipe-hint">Geser atau scroll untuk melihat karya lainnya</span>
             </div>
           </div>
         </div>
@@ -486,7 +480,7 @@ export function ProductDetailLayout({
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <MessageCircle aria-hidden="true" /> Pilih Paket Ini
+                        <MessageCircle aria-hidden="true" /> Konsultasi Paket Ini
                       </a>
                     </div>
                   </div>
@@ -512,14 +506,14 @@ export function ProductDetailLayout({
                 </p>
               </div>
               <a className="btn primary-button" href={serviceWaUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden="true" /> Minta Price List via WhatsApp
+                <MessageCircle aria-hidden="true" /> Konsultasi via WhatsApp
               </a>
             </div>
           )}
         </div>
       </section>
 
-      {/* 6. CTA PENUTUP & NAVIGASI PRODUK */}
+      {/* 6. CTA PENUTUP */}
       <section className="detail-kolab">
         <div className="detail-kolab-inner">
           <div className="detail-kolab-copy reveal-item">
@@ -537,36 +531,6 @@ export function ProductDetailLayout({
               <Instagram aria-hidden="true" /> @restory.prjct
             </a>
           </div>
-        </div>
-      </section>
-
-      <section className="detail-pager">
-        <div className="detail-pager-inner">
-          <button
-            type="button"
-            className="detail-pager-card reveal-item"
-            onClick={() => onSelectProduct(prevProduct.id)}
-          >
-            <span className="eyebrow"><ArrowLeft aria-hidden="true" /> PRODUCT SEBELUMNYA</span>
-            <strong>{prevProduct.title}</strong>
-          </button>
-
-          <button
-            type="button"
-            className="detail-pager-home reveal-item"
-            onClick={() => onNavigateHome("#home")}
-          >
-            Kembali ke Beranda
-          </button>
-
-          <button
-            type="button"
-            className="detail-pager-card detail-pager-next reveal-item"
-            onClick={() => onSelectProduct(nextProduct.id)}
-          >
-            <span className="eyebrow">PRODUCT BERIKUTNYA <ArrowRight aria-hidden="true" /></span>
-            <strong>{nextProduct.title}</strong>
-          </button>
         </div>
       </section>
     </article>

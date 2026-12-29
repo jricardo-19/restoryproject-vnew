@@ -22,6 +22,15 @@ export const EVENT_PRODUCT: ProductItem = {
     "Footage Udara Aerial Drone (Opsional)",
     "Same-Day Preview untuk Kebutuhan Publikasi",
   ],
+  featuredVideos: [
+    {
+      title: "Dokumentasi Event Restory Project",
+      label: "Tonton video lengkap di YouTube",
+      url: "https://youtu.be/TijtbLOSLLk?si=Vd8GPuXirDwj7p65",
+      cover: detailCover,
+      platform: "YouTube",
+    },
+  ],
   clientCases: [
     {
       name: "Bank BCA & Bank BTN",
