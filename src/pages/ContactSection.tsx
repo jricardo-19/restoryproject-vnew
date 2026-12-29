@@ -3,9 +3,6 @@ import {
   INSTAGRAM_URL,
   LOCATION_URL,
   PHONE_DISPLAY,
-  STUDIO_ADDRESS,
-  STUDIO_EMAIL,
-  STUDIO_HOURS,
   WHATSAPP_URL,
 } from "../data/navigation";
 import { CONTACT_DATA } from "../data/contact";
