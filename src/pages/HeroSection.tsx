@@ -152,7 +152,17 @@ export function HeroSection() {
               <br />
               {ABOUT_DATA.headingLine2}
             </h2>
-            <p className="reveal-item">{ABOUT_DATA.description}</p>
+            <p className="reveal-item">
+              {ABOUT_DATA.description.map((segment, index) => {
+                if (segment.emphasis === "strong") {
+                  return <strong key={index}>{segment.text}</strong>;
+                }
+                if (segment.emphasis === "em") {
+                  return <em key={index}>{segment.text}</em>;
+                }
+                return segment.text;
+              })}
+            </p>
             <div className="reveal-item">
               <a href={ABOUT_DATA.ctaHref} className="btn hero-btn-light">
                 {ABOUT_DATA.ctaLabel} <ArrowRight aria-hidden="true" />
